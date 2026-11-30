@@ -4,12 +4,11 @@
 #include "ui/ui.hpp"
 
 /**
- * Runs initialization code. This occurs as soon as the program is started.
+ * Initializes PROS and LemLib objects. This occurs as soon as the program is
+ * started.
  *
  * All other competition modes are blocked by initialize; it is recommended
  * to keep execution time for this mode under a few seconds.
- *
- * Initializes PROS and LemLib objects
  *
  * You must call any robot object (like chassis) in the "robot" namespace.
  * Use either 'robot::' or the function 'namespace robot {}'
@@ -17,7 +16,9 @@
  */
 
 void initialize() {
+  // Declared in 'init.cpp'
   robot::init();
+  // Declared in 'generated/ui.cpp'
   ui::init();
 }
 
@@ -36,6 +37,7 @@ void competition_initialize() {}
  * Runs during auto
  */
 void autonomous() {
+  // Declared in 'auton.cpp'
   robot::auton();
 }
 
@@ -43,5 +45,6 @@ void autonomous() {
  * Runs in driver control
  */
 void opcontrol() {
+  // Declared in 'opcontrol.cpp'
   robot::opcontrol();
 }

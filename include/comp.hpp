@@ -1,6 +1,9 @@
 #include "lemlib/api.hpp" // IWYU pragma: keep
 #pragma once
 
+/**
+ * List all robot objects that may be used outside of 'init.cpp'
+ */
 namespace robot {
     void init();
     void auton();

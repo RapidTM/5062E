@@ -3,26 +3,26 @@
 #include <cmath>
 
 namespace pid_tuner {
-namespace {
-// Lateral/angular settings copied from init.cpp.
-// THESE ARE NOT SYNCED YET
-const std::array<Profile, 3> initial{{
-    {{10, 0, 5, 3, 1, 100, 3, 500, 20}, 24, 2000, true},
-    {{2, 0.5, 10, 3, 1, 100, 3, 500, 0}, 90, 2000, true},
-    {{0, 0, 0, 0, 0, 0, 0, 0, 0}, 0, 2000, false}
-}};
-std::array<Profile, 3> working = initial;
-std::array<Profile, 3> stored = initial;
-std::size_t current = 0;
-constexpr double steps[] = {0.001, 0.01, 0.1, 1.0, 10.0};
-std::size_t step = 2;
-const char* status = "UI only - no motion";
+    namespace {
+    // Lateral/angular settings copied from init.cpp.
+    // THESE ARE NOT SYNCED YET
+    const std::array<Profile, 3> initial{{
+        {{10, 0, 5, 3, 1, 100, 3, 500, 20}, 24, 2000, true},
+        {{2, 0.5, 10, 3, 1, 100, 3, 500, 0}, 90, 2000, true},
+        {{0, 0, 0, 0, 0, 0, 0, 0, 0}, 0, 2000, false}
+    }};
+    std::array<Profile, 3> working = initial;
+    std::array<Profile, 3> stored = initial;
+    std::size_t current = 0;
+    constexpr double steps[] = {0.001, 0.01, 0.1, 1.0, 10.0};
+    std::size_t step = 2;
+    const char* status = "UI only - no motion";
 
-void selectionStatus() {
-    status = working[current].defaultsKnown
-        ? "UI only - no motion" : "Lift defaults not configured";
-}
-} // namespace
+    void selectionStatus() {
+        status = working[current].defaultsKnown
+            ? "UI only - no motion" : "Lift defaults not configured";
+    }
+    } // namespace
 
 Controller selectedController() { return static_cast<Controller>(current); }
 bool selectController(std::size_t index) {

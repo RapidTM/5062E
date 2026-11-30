@@ -4,6 +4,14 @@
 
 #if LVGL_VERSION_MAJOR == 9
 
+/**
+ * List of most known compatibility differences between LVGL v9.2.0 used by PROS
+ * and LVGL v9.2.2 used by EEZ-Studio.
+ *
+ * First value is LVGL v9.2.2
+ * Second value is LVGL v9.2.0
+ */
+
 // Screen management
 #define lv_scr_act lv_screen_active
 #define lv_scr_load lv_screen_load

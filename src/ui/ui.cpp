@@ -5,7 +5,6 @@
 #include "liblvgl/misc/lv_area.h"
 #include "lvgl_compat.h"
 #include "main.h"
-#include "ui/theme.hpp"
 
 namespace ui {
 

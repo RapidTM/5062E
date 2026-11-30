@@ -2,8 +2,7 @@
 
 #include <cstddef>
 
-// UI-only configuration model. No motor, sensor, or LemLib calls.
-// All functions are called from the LVGL context
+// Define structures used in 'pid_tuner.cpp'
 namespace pid_tuner {
 
 enum class Controller { Lateral, Angular, Lift };
