@@ -2,6 +2,7 @@
 #include "comp.hpp"
 #include "lemlib/api.hpp" // IWYU pragma: keep
 #include "ui/ui.hpp"
+#include "pid_tuner.hpp"
 
 /**
  * Initializes PROS and LemLib objects. This occurs as soon as the program is
@@ -25,18 +26,19 @@ void initialize() {
 /**
  * Runs while the robot is disabled
  */
-void disabled() {}
+void disabled() { pid_tuner::abortMotionTest(); }
 
 /**
  * Runs after initialize if the robot is connected to field control
  */
-void competition_initialize() {}
+void competition_initialize() { pid_tuner::abortMotionTest(); }
 
 
 /**
  * Runs during auto
  */
 void autonomous() {
+  pid_tuner::abortMotionTest();
   // Declared in 'auton.cpp'
   robot::auton();
 }
@@ -45,6 +47,8 @@ void autonomous() {
  * Runs in driver control
  */
 void opcontrol() {
+  pid_tuner::abortMotionTest();
+  pid_tuner::beginDriverControl();
   // Declared in 'opcontrol.cpp'
   robot::opcontrol();
 }

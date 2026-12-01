@@ -28,7 +28,7 @@ lv_chart_series_t *targetSeries = nullptr;
 
 std::size_t plottedSamples = 0;
 
-uint32_t startTime = 0;
+const char* displayedStatus = nullptr;
 
 constexpr double chartScale = 100.0;
 } // namespace
@@ -66,7 +66,8 @@ void refresh() {
             break;
     }
     setNumber(objects.pid_timeout_value, profile.timeoutMs, 0);
-    setText(objects.pid_status, pid_tuner::statusText());
+    displayedStatus = pid_tuner::statusText();
+    setText(objects.pid_status, displayedStatus);
 }
 
 void initChart() {
@@ -104,18 +105,19 @@ void updateChart() {
   if (!objects.pid_chart || !actualSeries)
     return;
 
-  const auto &response = pid_tuner::response();
+  const auto response = pid_tuner::response();
 
-  if (response.timeoutMs <= 0)
+  if (response.timeoutMs <= 0 || plottedSamples >= response.count)
     return;
 
   while (plottedSamples < response.count) {
 
     const auto &sample = response.samples[plottedSamples];
 
-    uint32_t chartIndex =
-        std::lround(static_cast<double>(sample.timeMs) *
-                    (pid_tuner::responsePointCount - 1) / response.timeoutMs);
+    uint32_t chartIndex = std::min<uint32_t>(
+        pid_tuner::responsePointCount - 1,
+        static_cast<uint32_t>(static_cast<uint64_t>(sample.timeMs) *
+            (pid_tuner::responsePointCount - 1) / response.timeoutMs));
 
     lv_chart_set_value_by_id(objects.pid_chart, actualSeries, chartIndex,
                              std::lround(sample.actual * chartScale));
@@ -200,16 +202,13 @@ void clearChart() {
 }
 
 void tick() {
-  if (!pid_tuner::response().running)
-    return;
-
-  uint32_t elapsedMs = lv_tick_get() - startTime;
-
-  pid_tuner::collectSample(elapsedMs);
-
+  // The driver-control task publishes samples; LVGL only renders them.
   updateChart();
-
-  setText(objects.pid_status, pid_tuner::statusText());
+  const char* text = pid_tuner::statusText();
+  if (displayedStatus != text) {
+    setText(objects.pid_status, text);
+    displayedStatus = text;
+  }
 }
 
 } // namespace pid_ui
@@ -234,13 +233,16 @@ void action_pid_increment_changed(lv_event_t*) {
 }
 
 void action_pid_controller_changed(lv_event_t *) {
-  if (objects.pid_controller &&
-      pid_tuner::selectController(
+  if (!objects.pid_controller) return;
+  if (pid_tuner::selectController(
           lv_dropdown_get_selected(objects.pid_controller))) {
-
     pid_ui::clearChart();
-    pid_ui::refresh();
+  } else {
+    // A run owns its controller selection until it finishes.
+    lv_dropdown_set_selected(objects.pid_controller,
+        static_cast<unsigned>(pid_tuner::selectedController()));
   }
+  pid_ui::refresh();
 }
 
 void action_pid_reset(lv_event_t*) { pid_tuner::reset(); pid_ui::refresh(); }
@@ -248,14 +250,8 @@ void action_pid_save(lv_event_t*) { pid_tuner::save(); pid_ui::refresh(); }
 void action_pid_stop(lv_event_t*) { pid_tuner::requestStop(); pid_ui::refresh(); }
 
 void action_pid_run(lv_event_t *) {
-  if (pid_tuner::response().running)
-    return;
-
-  pid_tuner::requestTest();
-
-  if (pid_tuner::response().running) {
+  if (pid_tuner::requestTest()) {
     pid_ui::clearChart();
-    startTime = lv_tick_get();
   }
 
   pid_ui::refresh();
