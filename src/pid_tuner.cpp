@@ -1,7 +1,9 @@
-#include "comp.hpp"
 #include "pid_tuner.hpp"
+#include "comp.hpp"
 #include <array>
+#include <atomic>
 #include <cmath>
+
 
 namespace pid_tuner {
     namespace {
@@ -11,7 +13,7 @@ namespace pid_tuner {
     std::array<Profile, 3> stored{};
 
     Response currentResponse{};
-
+    
     // Helper function to convert LemLib PID Controllers into 'Settings' object with metadata for PID tuner.
     Settings fromLemLib(const lemlib::ControllerSettings &s) {
       return {s.kP,         s.kI,
@@ -31,6 +33,82 @@ namespace pid_tuner {
         status = working[current].defaultsKnown
             ? "UI only - no motion" : "Lift defaults not configured";
     }
+
+    // Motion Collection
+    double startX = 0;
+    double startY = 0;
+    double startTheta = 0;
+
+    double previousTheta = 0;
+    double angularDisplacement = 0;
+
+    constexpr double pi = 3.141592653589793;
+
+    double getDisplacement() {
+      const auto pose = robot::chassis.getPose();
+
+      switch (selectedController()) {
+      case Controller::Lateral: {
+        double dx = pose.x - startX;
+        double dy = pose.y - startY;
+
+        double theta = startTheta * pi / 180.0;
+
+        return dx * std::sin(theta) + dy * std::cos(theta);
+      }
+
+      case Controller::Angular: {
+        double delta = std::remainder(pose.theta - previousTheta, 360.0);
+
+        angularDisplacement += delta;
+        previousTheta = pose.theta;
+
+        return angularDisplacement;
+      }
+
+      case Controller::Lift:
+        return 0.0;
+      }
+
+      return 0.0;
+    }
+
+    // Motion Initiation
+    enum class MotionState {
+      Idle,
+      Queued,
+      Active,
+      Finished,
+      Cancelled,
+      Rejected
+    };
+
+    struct MotionRequest {
+      Controller controller;
+      double target;
+      int timeoutMs;
+
+      double x;
+      double y;
+      double theta;
+
+      uint32_t queuedAt;
+    };
+
+    MotionRequest motionRequest{};
+
+    std::atomic<MotionState> motionState{MotionState::Idle};
+
+    std::atomic<bool> stopRequested{false};
+
+    bool practiceAllowed() {
+      return !pros::competition::is_disabled() &&
+             !pros::competition::is_autonomous() &&
+             !pros::competition::is_connected() &&
+             robot::controller.is_connected() == 1 &&
+             robot::controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y) == 1;
+    }
+
     } // namespace
 
     // Make Linear, Angular, and Lift LemLib PID Controllers into Settings objects
@@ -90,6 +168,14 @@ void save() {
 }
 
 void requestTest() {
+  if (motionBusy() || currentResponse.running)
+    return;
+
+  if (!practiceAllowed()) {
+    status = "Practice only - hold Y";
+    return;
+  }
+
   if (currentResponse.running)
     return;
 
@@ -98,65 +184,114 @@ void requestTest() {
     return;
   }
 
-  currentResponse = Response{};
-
-  currentResponse.target = working[current].target;
-  currentResponse.timeoutMs = working[current].timeoutMs;
-
-  if (currentResponse.timeoutMs <= 0) {
+  if (working[current].timeoutMs <= 0) {
     status = "Invalid timeout";
     return;
   }
 
-  currentResponse.running = true;
+  const auto pose = robot::chassis.getPose();
 
-  status = "Simulated response";
-}
-
-void requestStop() {
-  if (!currentResponse.running) {
-    status = "No active test";
+  if (!std::isfinite(pose.x) || !std::isfinite(pose.y) ||
+      !std::isfinite(pose.theta)) {
+    status = "Invalid odometry";
     return;
   }
 
+  // Record the initial pose.
+  startX = pose.x;
+  startY = pose.y;
+  startTheta = pose.theta;
+
+  previousTheta = pose.theta;
+  angularDisplacement = 0.0;
+
+  // Initialize the response.
+  currentResponse = Response{};
+
+  currentResponse.target = working[current].target;
+  currentResponse.timeoutMs = working[current].timeoutMs;
+  currentResponse.running = true;
+
+  // Initial relative position is zero.
+  currentResponse.samples[0] = {0, currentResponse.target, 0.0};
+
+  currentResponse.count = 1;
+
+  motionRequest = {selectedController(),
+                   currentResponse.target,
+                   currentResponse.timeoutMs,
+                   startX,
+                   startY,
+                   startTheta,
+                   pros::millis()};
+
+  stopRequested.store(false);
+  motionState.store(MotionState::Queued);
+
+  status = "Motion requested";
+}
+
+void requestStop() {
+  stopRequested.store(true);
+
   currentResponse.running = false;
-  status = "Preview stopped";
+
+  status = "Stop requested";
 }
 
 const char* statusText() { return status; }
 
-
-// Simulated PID Generator to bypass needing hardware - courtesy of ChatGPT
-void advancePreview(uint32_t elapsedMs) {
+void collectSample(uint32_t elapsedMs) {
   auto &r = currentResponse;
 
   if (!r.running)
     return;
 
-  while (r.count < responsePointCount) {
-
-    double fraction = static_cast<double>(r.count) / (responsePointCount - 1);
-
-    uint32_t sampleTime = static_cast<uint32_t>(fraction * r.timeoutMs);
-
-    if (sampleTime > elapsedMs)
-      break;
-
-    double t = sampleTime / 1000.0;
-
-    double actual =
-        r.target *
-        (1.0 - std::exp(-4.0 * t) *
-                   (std::cos(6.0 * t) + (4.0 / 6.0) * std::sin(6.0 * t)));
-
-    r.samples[r.count++] = {sampleTime, r.target, actual};
+  if (elapsedMs > static_cast<uint32_t>(r.timeoutMs)) {
+    r.running = false;
+    status = "Recording complete";
+    return;
   }
 
-  if (r.count == responsePointCount) {
+  if (r.count >= responsePointCount) {
     r.running = false;
-    status = "Preview complete";
+    status = "Buffer full";
+    return;
+  }
+
+  double actual = getDisplacement();
+
+  if (!std::isfinite(actual)) {
+    r.running = false;
+    status = "Invalid measurement";
+    return;
+  }
+
+  // Determine the corresponding chart index.
+  auto indexFor = [&](uint32_t time) {
+    return std::lround(static_cast<double>(time) * (responsePointCount - 1) /
+                       r.timeoutMs);
+  };
+
+  // Avoid recording two samples for the same slot.
+  if (r.count > 0 &&
+      indexFor(elapsedMs) <= indexFor(r.samples[r.count - 1].timeMs)) {
+    return;
+  }
+
+  r.samples[r.count++] = {elapsedMs, r.target, actual};
+
+  if (elapsedMs == static_cast<uint32_t>(r.timeoutMs)) {
+    r.running = false;
+    status = "Recording complete";
   }
 }
 
+// Motion Initiation
+bool motionBusy() {
+  auto state = motionState.load();
+
+  return state == MotionState::Queued || state == MotionState::Active;
+}
 
 } // namespace pid_tuner

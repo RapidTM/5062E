@@ -29,6 +29,8 @@ struct Profile {
 
 Controller selectedController();
 bool selectController(std::size_t index);
+bool motionBusy();
+bool serviceMotion();
 const Profile &edited();
 const Profile &saved();
 const Profile &defaults();
@@ -40,6 +42,7 @@ void reset();       // restore last RAM-saved profile
 void save();        // RAM only; does not apply to chassis
 void requestTest(); // intentionally no motion
 void requestStop();
+void abortMotionTest();
 const char *statusText();
 
 // PID Graph
@@ -62,5 +65,5 @@ struct Response {
 };
 
 const Response &response();
-void advancePreview(uint32_t elapsedMs);
+void collectSample(uint32_t elapsedMs);
 } // namespace pid_tuner

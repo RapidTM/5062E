@@ -1,5 +1,6 @@
 #include "comp.hpp"
 #include "lemlib/api.hpp" // IWYU pragma: keep
+#include "pid_tuner.hpp"
 
 void robot::opcontrol() {
   // reset lift and wrist to 0 degrees
@@ -15,6 +16,12 @@ void robot::opcontrol() {
   // controller
   // loop to continuously update motors
   while (true) {
+    // Don't allow opcontrol during PID testing
+    if (pid_tuner::serviceMotion()) {
+      pros::delay(10);
+      continue;
+    }
+    
     // get joystick positions
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
     int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);

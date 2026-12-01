@@ -106,14 +106,18 @@ void updateChart() {
 
   const auto &response = pid_tuner::response();
 
-  if (plottedSamples >= response.count)
+  if (response.timeoutMs <= 0)
     return;
 
   while (plottedSamples < response.count) {
 
     const auto &sample = response.samples[plottedSamples];
 
-    lv_chart_set_value_by_id(objects.pid_chart, actualSeries, plottedSamples,
+    uint32_t chartIndex =
+        std::lround(static_cast<double>(sample.timeMs) *
+                    (pid_tuner::responsePointCount - 1) / response.timeoutMs);
+
+    lv_chart_set_value_by_id(objects.pid_chart, actualSeries, chartIndex,
                              std::lround(sample.actual * chartScale));
 
     plottedSamples++;
@@ -201,7 +205,7 @@ void tick() {
 
   uint32_t elapsedMs = lv_tick_get() - startTime;
 
-  pid_tuner::advancePreview(elapsedMs);
+  pid_tuner::collectSample(elapsedMs);
 
   updateChart();
 
