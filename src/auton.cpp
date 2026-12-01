@@ -1,4 +1,5 @@
 #include "comp.hpp"
+#include "auton_selector.hpp"
 #include "lemlib-tarball/api.hpp"
 #include "lemlib/api.hpp" // IWYU pragma: keep
 
@@ -7,7 +8,9 @@
 // this needs to be put outside a function
 ASSET(project_example_txt);
 
-void robot::auton() {
+namespace {
+void autonAllianceGoal() {
+  using namespace robot;
 
   /**
    * Alliance goal score (5pt)
@@ -40,4 +43,17 @@ void robot::auton() {
 
   // wait until the movement is done
   chassis.waitUntilDone();
+}
+} // namespace
+
+auton_selector::RoutineTable auton_selector::routines() {
+  static constexpr Routine available[] = {
+      {"No auton", "Do nothing during autonomous.", nullptr},
+      {"Alliance goal (5 pt)", "Score the preload in the alliance goal.", &autonAllianceGoal},
+  };
+  return {available, sizeof(available) / sizeof(available[0])};
+}
+
+void robot::auton() {
+  auton_selector::runSelected();
 }

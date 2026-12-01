@@ -1,0 +1,85 @@
+#include "ui/auton_ui.hpp"
+#include "auton_selector.hpp"
+#include "generated/actions.h"
+#include "generated/screens.h"
+#include <string>
+
+namespace {
+std::size_t preview = 0; // Accessed only from the LVGL/UI task.
+bool previousLocked = false;
+bool initialized = false;
+
+void refresh() {
+    const auto table = auton_selector::routines();
+    if (!initialized || table.count == 0) return;
+    const auto confirmed = auton_selector::selected();
+    if (preview >= table.count) preview = 0;
+    if (confirmed >= table.count) return;
+    const bool locked = auton_selector::selectionLocked();
+    lv_label_set_text(objects.auton_description, table.data[preview].description);
+    lv_label_set_text(objects.auton_selected, table.data[confirmed].name);
+    lv_label_set_text(objects.auton_status,
+        locked ? "Locked - competition enabled" :
+        preview == confirmed ? "Confirmed - ready" : "Unconfirmed selection");
+    if (locked) lv_obj_add_state(objects.auton_routine, LV_STATE_DISABLED);
+    else lv_obj_remove_state(objects.auton_routine, LV_STATE_DISABLED);
+    if (locked || preview == confirmed)
+        lv_obj_add_state(objects.auton_confirm_button, LV_STATE_DISABLED);
+    else lv_obj_remove_state(objects.auton_confirm_button, LV_STATE_DISABLED);
+    previousLocked = locked;
+}
+} // namespace
+
+namespace auton_ui {
+void init() {
+    if (!objects.auton_routine || !objects.auton_description ||
+        !objects.auton_selected || !objects.auton_status ||
+        !objects.auton_confirm_button) return;
+    const auto table = auton_selector::routines();
+    if (table.count == 0) return;
+    std::string options;
+    for (std::size_t i = 0; i < table.count; ++i) {
+        if (i) options += '\n';
+        options += table.data[i].name;
+    }
+    lv_dropdown_set_options(objects.auton_routine, options.c_str()); // LVGL copies options.
+    preview = auton_selector::selected();
+    lv_dropdown_set_selected(objects.auton_routine, preview);
+    initialized = true;
+    refresh();
+}
+
+void tick() {
+    if (!initialized) return;
+    const bool locked = auton_selector::selectionLocked();
+    if (locked == previousLocked) return;
+    if (locked) {
+        lv_dropdown_close(objects.auton_routine);
+        preview = auton_selector::selected();
+        lv_dropdown_set_selected(objects.auton_routine, preview);
+    }
+    refresh();
+}
+} // namespace auton_ui
+
+extern "C" {
+void action_auton_routine_changed(lv_event_t*) {
+    if (!initialized) return;
+    if (auton_selector::selectionLocked()) {
+        preview = auton_selector::selected();
+        lv_dropdown_set_selected(objects.auton_routine, preview);
+    } else {
+        preview = lv_dropdown_get_selected(objects.auton_routine);
+    }
+    refresh();
+}
+
+void action_auton_confirm(lv_event_t*) {
+    if (!initialized) return;
+    if (!auton_selector::confirm(preview)) {
+        preview = auton_selector::selected();
+        lv_dropdown_set_selected(objects.auton_routine, preview);
+    }
+    refresh();
+}
+}

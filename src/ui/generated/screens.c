@@ -79,6 +79,169 @@ void create_screen_main() {
                         }
                         {
                             lv_obj_t *obj = lv_tabview_add_tab(lv_obj_get_parent(parent_obj), "Auton");
+                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+                            lv_obj_set_style_x(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_top(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_bottom(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_row(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_column(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            {
+                                lv_obj_t *parent_obj = obj;
+                                {
+                                    lv_obj_t *obj = lv_obj_create(parent_obj);
+                                    lv_obj_set_pos(obj, 0, 0);
+                                    lv_obj_set_size(obj, 468, 194);
+                                    lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+                                    add_style_panel(obj);
+                                    {
+                                        lv_obj_t *parent_obj = obj;
+                                        {
+                                            // auton_title
+                                            lv_obj_t *obj = lv_label_create(parent_obj);
+                                            objects.auton_title = obj;
+                                            lv_obj_set_pos(obj, 6, 3);
+                                            lv_obj_set_size(obj, 436, 17);
+                                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+                                            lv_obj_set_style_text_color(obj, lv_color_hex(theme_colors[active_theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_text_font(obj, &lv_font_montserrat_12, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_label_set_text_static(obj, "AUTONOMOUS ROUTINE");
+                                        }
+                                        {
+                                            // auton_routine
+                                            lv_obj_t *obj = lv_dropdown_create(parent_obj);
+                                            objects.auton_routine = obj;
+                                            lv_obj_set_pos(obj, 6, 23);
+                                            lv_obj_set_size(obj, 436, 31);
+                                            lv_dropdown_set_options_static(obj, "No auton\nAlliance goal (5 pt)");
+                                            lv_dropdown_set_selected(obj, 0);
+                                            lv_obj_add_event_cb(obj, action_auton_routine_changed, LV_EVENT_VALUE_CHANGED, (void *)0);
+                                            lv_obj_set_style_radius(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_bg_color(obj, lv_color_hex(theme_colors[active_theme_index][5]), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_border_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_text_color(obj, lv_color_hex(theme_colors[active_theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_bg_color(obj, lv_color_hex(theme_colors[active_theme_index][5]), LV_PART_MAIN | LV_STATE_CHECKED);
+                                            lv_obj_set_style_bg_color(obj, lv_color_hex(theme_colors[active_theme_index][5]), LV_PART_MAIN | LV_STATE_PRESSED);
+                                            lv_obj_set_style_bg_opa(obj, 192, LV_PART_MAIN | LV_STATE_PRESSED);
+                                            {
+                                                lv_obj_t *parent_obj = obj;
+                                                {
+                                                    // auton_routine_list
+                                                    lv_obj_t *obj = lv_dropdown_get_list(parent_obj);
+                                                    objects.auton_routine_list = obj;
+                                                    lv_obj_set_style_bg_color(obj, lv_color_hex(theme_colors[active_theme_index][5]), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_radius(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_text_color(obj, lv_color_hex(theme_colors[active_theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_border_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_width(obj, 436, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_pad_top(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_pad_bottom(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_pad_left(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_pad_right(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_translate_y(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_text_line_space(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_LEFT, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_max_height(obj, 120, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_bg_color(obj, lv_color_hex(theme_colors[active_theme_index][1]), LV_PART_SELECTED | LV_STATE_CHECKED);
+                                                    lv_obj_set_style_radius(obj, 12, LV_PART_SELECTED | LV_STATE_CHECKED);
+                                                    lv_obj_set_style_border_width(obj, 6, LV_PART_SELECTED | LV_STATE_CHECKED);
+                                                    lv_obj_set_style_border_opa(obj, 255, LV_PART_SELECTED | LV_STATE_CHECKED);
+                                                    lv_obj_set_style_border_color(obj, lv_color_hex(theme_colors[active_theme_index][5]), LV_PART_SELECTED | LV_STATE_CHECKED);
+                                                    lv_obj_set_style_text_color(obj, lv_color_hex(theme_colors[active_theme_index][6]), LV_PART_SELECTED | LV_STATE_CHECKED);
+                                                    lv_obj_set_style_radius(obj, 12, LV_PART_SELECTED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_border_opa(obj, 255, LV_PART_SELECTED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_border_color(obj, lv_color_hex(theme_colors[active_theme_index][5]), LV_PART_SELECTED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_border_width(obj, 6, LV_PART_SELECTED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_bg_opa(obj, 255, LV_PART_SELECTED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_transform_height(obj, 0, LV_PART_SELECTED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_transform_width(obj, 0, LV_PART_SELECTED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_text_color(obj, lv_color_hex(theme_colors[active_theme_index][6]), LV_PART_SELECTED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_bg_color(obj, lv_color_hex(theme_colors[active_theme_index][5]), LV_PART_SELECTED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_bg_color(obj, lv_color_hex(theme_colors[active_theme_index][1]), LV_PART_SELECTED | LV_STATE_CHECKED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_bg_opa(obj, 192, LV_PART_SELECTED | LV_STATE_CHECKED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_border_color(obj, lv_color_hex(theme_colors[active_theme_index][5]), LV_PART_SELECTED | LV_STATE_CHECKED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_border_opa(obj, 255, LV_PART_SELECTED | LV_STATE_CHECKED | LV_STATE_PRESSED);
+                                                    lv_obj_set_style_border_width(obj, 6, LV_PART_SELECTED | LV_STATE_CHECKED | LV_STATE_PRESSED);
+                                                }
+                                            }
+                                        }
+                                        {
+                                            // auton_description
+                                            lv_obj_t *obj = lv_label_create(parent_obj);
+                                            objects.auton_description = obj;
+                                            lv_obj_set_pos(obj, 6, 63);
+                                            lv_obj_set_size(obj, 436, 38);
+                                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+                                            lv_obj_set_style_text_color(obj, lv_color_hex(theme_colors[active_theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_text_font(obj, &lv_font_montserrat_12, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_label_set_text_static(obj, "Do nothing during autonomous.");
+                                        }
+                                        {
+                                            // auton_selected_caption
+                                            lv_obj_t *obj = lv_label_create(parent_obj);
+                                            objects.auton_selected_caption = obj;
+                                            lv_obj_set_pos(obj, 6, 103);
+                                            lv_obj_set_size(obj, 436, 16);
+                                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+                                            lv_obj_set_style_text_color(obj, lv_color_hex(theme_colors[active_theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_text_font(obj, &lv_font_montserrat_12, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_label_set_text_static(obj, "Selected for next autonomous:");
+                                        }
+                                        {
+                                            // auton_selected
+                                            lv_obj_t *obj = lv_label_create(parent_obj);
+                                            objects.auton_selected = obj;
+                                            lv_obj_set_pos(obj, 6, 120);
+                                            lv_obj_set_size(obj, 436, 21);
+                                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+                                            lv_obj_set_style_text_color(obj, lv_color_hex(theme_colors[active_theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_text_font(obj, &lv_font_montserrat_14, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_label_set_text_static(obj, "No auton");
+                                        }
+                                        {
+                                            // auton_status
+                                            lv_obj_t *obj = lv_label_create(parent_obj);
+                                            objects.auton_status = obj;
+                                            lv_obj_set_pos(obj, 6, 152);
+                                            lv_obj_set_size(obj, 274, 24);
+                                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+                                            lv_obj_set_style_text_color(obj, lv_color_hex(theme_colors[active_theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_text_font(obj, &lv_font_montserrat_12, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_label_set_text_static(obj, "Confirmed - ready");
+                                        }
+                                        {
+                                            // auton_confirm_button
+                                            lv_obj_t *obj = lv_button_create(parent_obj);
+                                            objects.auton_confirm_button = obj;
+                                            lv_obj_set_pos(obj, 286, 143);
+                                            lv_obj_set_size(obj, 156, 34);
+                                            lv_obj_add_event_cb(obj, action_auton_confirm, LV_EVENT_CLICKED, (void *)0);
+                                            add_style_base(obj);
+                                            lv_obj_set_style_bg_color(obj, lv_color_hex(theme_colors[active_theme_index][7]), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_shadow_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_radius(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_transform_height(obj, 0, LV_PART_MAIN | LV_STATE_PRESSED);
+                                            lv_obj_set_style_transform_width(obj, 0, LV_PART_MAIN | LV_STATE_PRESSED);
+                                            lv_obj_set_style_bg_opa(obj, 192, LV_PART_MAIN | LV_STATE_PRESSED);
+                                            lv_obj_set_style_bg_color(obj, lv_color_hex(theme_colors[active_theme_index][7]), LV_PART_MAIN | LV_STATE_PRESSED);
+                                            {
+                                                lv_obj_t *parent_obj = obj;
+                                                {
+                                                    // auton_confirm_caption
+                                                    lv_obj_t *obj = lv_label_create(parent_obj);
+                                                    objects.auton_confirm_caption = obj;
+                                                    lv_obj_set_pos(obj, 0, 0);
+                                                    lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+                                                    lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_obj_set_style_text_color(obj, lv_color_hex(theme_colors[active_theme_index][3]), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                    lv_label_set_text_static(obj, "Confirm");
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
                         {
                             lv_obj_t *obj = lv_tabview_add_tab(lv_obj_get_parent(parent_obj), "PID");
@@ -968,6 +1131,28 @@ void change_color_theme(uint32_t theme_index) {
         lv_obj_set_style_bg_color(objects.obj1, lv_color_hex(theme_colors[theme_index][4]), LV_PART_ITEMS | LV_STATE_DEFAULT);
         lv_obj_set_style_bg_color(objects.obj1, lv_color_hex(theme_colors[theme_index][4]), LV_PART_ITEMS | LV_STATE_PRESSED);
         lv_obj_set_style_bg_color(objects.obj1, lv_color_hex(theme_colors[theme_index][1]), LV_PART_ITEMS | LV_STATE_CHECKED | LV_STATE_PRESSED);
+        lv_obj_set_style_text_color(objects.auton_title, lv_color_hex(theme_colors[theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_bg_color(objects.auton_routine, lv_color_hex(theme_colors[theme_index][5]), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_color(objects.auton_routine, lv_color_hex(theme_colors[theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_bg_color(objects.auton_routine, lv_color_hex(theme_colors[theme_index][5]), LV_PART_MAIN | LV_STATE_CHECKED);
+        lv_obj_set_style_bg_color(objects.auton_routine, lv_color_hex(theme_colors[theme_index][5]), LV_PART_MAIN | LV_STATE_PRESSED);
+        lv_obj_set_style_bg_color(objects.auton_routine_list, lv_color_hex(theme_colors[theme_index][5]), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_color(objects.auton_routine_list, lv_color_hex(theme_colors[theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_bg_color(objects.auton_routine_list, lv_color_hex(theme_colors[theme_index][1]), LV_PART_SELECTED | LV_STATE_CHECKED);
+        lv_obj_set_style_border_color(objects.auton_routine_list, lv_color_hex(theme_colors[theme_index][5]), LV_PART_SELECTED | LV_STATE_CHECKED);
+        lv_obj_set_style_text_color(objects.auton_routine_list, lv_color_hex(theme_colors[theme_index][6]), LV_PART_SELECTED | LV_STATE_CHECKED);
+        lv_obj_set_style_border_color(objects.auton_routine_list, lv_color_hex(theme_colors[theme_index][5]), LV_PART_SELECTED | LV_STATE_PRESSED);
+        lv_obj_set_style_text_color(objects.auton_routine_list, lv_color_hex(theme_colors[theme_index][6]), LV_PART_SELECTED | LV_STATE_PRESSED);
+        lv_obj_set_style_bg_color(objects.auton_routine_list, lv_color_hex(theme_colors[theme_index][5]), LV_PART_SELECTED | LV_STATE_PRESSED);
+        lv_obj_set_style_bg_color(objects.auton_routine_list, lv_color_hex(theme_colors[theme_index][1]), LV_PART_SELECTED | LV_STATE_CHECKED | LV_STATE_PRESSED);
+        lv_obj_set_style_border_color(objects.auton_routine_list, lv_color_hex(theme_colors[theme_index][5]), LV_PART_SELECTED | LV_STATE_CHECKED | LV_STATE_PRESSED);
+        lv_obj_set_style_text_color(objects.auton_description, lv_color_hex(theme_colors[theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_color(objects.auton_selected_caption, lv_color_hex(theme_colors[theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_color(objects.auton_selected, lv_color_hex(theme_colors[theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_color(objects.auton_status, lv_color_hex(theme_colors[theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_bg_color(objects.auton_confirm_button, lv_color_hex(theme_colors[theme_index][7]), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_bg_color(objects.auton_confirm_button, lv_color_hex(theme_colors[theme_index][7]), LV_PART_MAIN | LV_STATE_PRESSED);
+        lv_obj_set_style_text_color(objects.auton_confirm_caption, lv_color_hex(theme_colors[theme_index][3]), LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_obj_set_style_bg_color(objects.pid_controller, lv_color_hex(theme_colors[theme_index][5]), LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_obj_set_style_text_color(objects.pid_controller, lv_color_hex(theme_colors[theme_index][6]), LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_obj_set_style_bg_color(objects.pid_controller, lv_color_hex(theme_colors[theme_index][5]), LV_PART_MAIN | LV_STATE_CHECKED);

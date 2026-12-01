@@ -19,6 +19,15 @@ typedef struct _objects_t {
     lv_obj_t *main;
     lv_obj_t *obj0;
     lv_obj_t *obj1;
+    lv_obj_t *auton_title;
+    lv_obj_t *auton_routine;
+    lv_obj_t *auton_routine_list;
+    lv_obj_t *auton_description;
+    lv_obj_t *auton_selected_caption;
+    lv_obj_t *auton_selected;
+    lv_obj_t *auton_status;
+    lv_obj_t *auton_confirm_button;
+    lv_obj_t *auton_confirm_caption;
     lv_obj_t *pid_controller;
     lv_obj_t *obj2;
     lv_obj_t *obj3;
