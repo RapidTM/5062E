@@ -51,8 +51,9 @@ namespace robot {
     );
 
     // lateral motion controller
+    // Modify in pid_tuner.cpp
     lemlib::ControllerSettings
-        linearController(10,  // proportional gain (kP)
+        linearController(8,  // proportional gain (kP)
                         0,   // integral gain (kI)
                         5,   // derivative gain (kD)
                         3,   // anti windup

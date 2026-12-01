@@ -45,6 +45,15 @@ typedef struct _objects_t {
     lv_obj_t *obj16;
     lv_obj_t *pid_timeout_value;
     lv_obj_t *pid_chart;
+    lv_obj_t *pid_chart_y_caption;
+    lv_obj_t *pid_chart_legend_actual;
+    lv_obj_t *pid_chart_legend_target;
+    lv_obj_t *pid_chart_y_max;
+    lv_obj_t *pid_chart_y_mid;
+    lv_obj_t *pid_chart_y_min;
+    lv_obj_t *pid_chart_x_start;
+    lv_obj_t *pid_chart_x_mid;
+    lv_obj_t *pid_chart_x_end;
     lv_obj_t *pid_status;
     lv_obj_t *pid_run_button;
     lv_obj_t *pid_stop_button;
@@ -71,8 +80,8 @@ void create_screens();
 // Color themes
 
 enum Themes {
-    THEME_ID_RED,
     THEME_ID_BLUE,
+    THEME_ID_RED,
 };
 enum Colors {
     COLOR_ID_PRIMDARK,

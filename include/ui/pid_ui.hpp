@@ -1,9 +1,14 @@
 #pragma once
 
 namespace pid_ui {
-    
-// Call after ui_init() in the LVGL context.
+
 void init();
 void refresh();
+
+void initChart();
+void clearChart();
+void updateChart();
+
+void tick();
 
 } // namespace pid_ui

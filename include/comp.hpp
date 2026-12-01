@@ -1,4 +1,5 @@
 #include "lemlib/api.hpp" // IWYU pragma: keep
+#include "pid_tuner.hpp"
 #pragma once
 
 /**
@@ -23,4 +24,6 @@ namespace robot {
 
     extern lemlib::Chassis chassis;
 
+    extern lemlib::ControllerSettings linearController;
+    extern lemlib::ControllerSettings angularController;
 } // namespace robot

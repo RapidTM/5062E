@@ -1,7 +1,9 @@
 #include "ui/pid_ui.hpp"
-#include "pid_tuner.hpp"
 #include "generated/actions.h"
 #include "generated/screens.h"
+#include "pid_tuner.hpp"
+#include <algorithm>
+#include <cmath>
 #include <cstdio>
 
 namespace {
@@ -20,16 +22,29 @@ void adjustAndRefresh(Gain gain, int direction) {
     pid_tuner::adjust(gain, direction);
     pid_ui::refresh();
 }
+
+lv_chart_series_t *actualSeries = nullptr;
+lv_chart_series_t *targetSeries = nullptr;
+
+std::size_t plottedSamples = 0;
+
+uint32_t startTime = 0;
+
+constexpr double chartScale = 100.0;
 } // namespace
 
 namespace pid_ui {
 void init() {
-    if (objects.pid_controller) {
-        lv_dropdown_set_selected(objects.pid_controller,
-            static_cast<unsigned>(pid_tuner::selectedController()));
-    }
-    refresh();
+  if (objects.pid_controller) {
+    lv_dropdown_set_selected(
+        objects.pid_controller,
+        static_cast<unsigned>(pid_tuner::selectedController()));
+  }
+
+  initChart();
+  refresh();
 }
+
 void refresh() {
     const auto& profile = pid_tuner::edited();
     setNumber(objects.pid_kp_value, profile.gains.kP, 3);
@@ -53,7 +68,151 @@ void refresh() {
     setNumber(objects.pid_timeout_value, profile.timeoutMs, 0);
     setText(objects.pid_status, pid_tuner::statusText());
 }
+
+void initChart() {
+  auto *chart = objects.pid_chart;
+  
+
+  if (!chart)
+    return;
+
+  lv_chart_set_type(chart, LV_CHART_TYPE_LINE);
+
+  lv_obj_set_style_size(chart, 0, 0, LV_PART_INDICATOR);
+
+  lv_chart_set_point_count(chart, pid_tuner::responsePointCount);
+
+  lv_chart_set_div_line_count(chart, 5, 5);
+
+  // Reuse the existing EEZ series.
+  actualSeries = lv_chart_get_series_next(chart, nullptr);
+
+  // Create one if EEZ hasn't already done so.
+  if (!actualSeries) {
+    actualSeries = lv_chart_add_series(chart, lv_color_hex(0x2196F3),
+                                       LV_CHART_AXIS_PRIMARY_Y);
+  }
+
+  // Add the target series.
+  targetSeries = lv_chart_add_series(chart, lv_color_hex(0xA1A1AA),
+                                     LV_CHART_AXIS_PRIMARY_Y);
+
+  clearChart();
+}
+
+void updateChart() {
+  if (!objects.pid_chart || !actualSeries)
+    return;
+
+  const auto &response = pid_tuner::response();
+
+  if (plottedSamples >= response.count)
+    return;
+
+  while (plottedSamples < response.count) {
+
+    const auto &sample = response.samples[plottedSamples];
+
+    lv_chart_set_value_by_id(objects.pid_chart, actualSeries, plottedSamples,
+                             std::lround(sample.actual * chartScale));
+
+    plottedSamples++;
+  }
+
+  lv_chart_refresh(objects.pid_chart);
+}
+
+void updateAxes() {
+  auto *chart = objects.pid_chart;
+  const auto &profile = pid_tuner::edited();
+
+  if (!chart)
+    return;
+
+  double target = profile.target;
+
+  double margin = std::max(1.0, std::abs(target) * 0.25);
+
+  double minimum = std::min(0.0, target) - margin;
+  double maximum = std::max(0.0, target) + margin;
+  double midpoint = (minimum + maximum) / 2.0;
+
+  // Configure chart range.
+  lv_chart_set_range(chart, LV_CHART_AXIS_PRIMARY_Y,
+                     std::lround(minimum * chartScale),
+                     std::lround(maximum * chartScale));
+
+  // Update Y-axis labels.
+  setNumber(objects.pid_chart_y_max, maximum, 1);
+  setNumber(objects.pid_chart_y_mid, midpoint, 1);
+  setNumber(objects.pid_chart_y_min, minimum, 1);
+
+  // Update Y-axis caption.
+  switch (pid_tuner::selectedController()) {
+  case pid_tuner::Controller::Lateral:
+    setText(objects.pid_chart_y_caption, "Position (in)");
+    break;
+
+  case pid_tuner::Controller::Angular:
+    setText(objects.pid_chart_y_caption, "Rotation (deg)");
+    break;
+
+  case pid_tuner::Controller::Lift:
+    setText(objects.pid_chart_y_caption, "Position (deg)");
+    break;
+  }
+
+  // Update X-axis labels.
+  setText(objects.pid_chart_x_start, "0s");
+
+  char buffer[32];
+
+  std::snprintf(buffer, sizeof(buffer), "%.1fs", profile.timeoutMs / 2000.0);
+  setText(objects.pid_chart_x_mid, buffer);
+
+  std::snprintf(buffer, sizeof(buffer), "%.1fs", profile.timeoutMs / 1000.0);
+  setText(objects.pid_chart_x_end, buffer);
+}
+
+void clearChart() {
+  auto *chart = objects.pid_chart;
+
+  if (!chart || !actualSeries || !targetSeries)
+    return;
+
+  updateAxes();
+
+  lv_chart_set_all_value(chart, actualSeries, LV_CHART_POINT_NONE);
+
+  lv_chart_set_all_value(
+      chart, targetSeries,
+      pid_tuner::edited().defaultsKnown
+          ? std::lround(pid_tuner::edited().target * chartScale)
+          : LV_CHART_POINT_NONE);
+
+  plottedSamples = 0;
+
+  lv_chart_refresh(chart);
+}
+
+void tick() {
+  if (!pid_tuner::response().running)
+    return;
+
+  uint32_t elapsedMs = lv_tick_get() - startTime;
+
+  pid_tuner::advancePreview(elapsedMs);
+
+  updateChart();
+
+  setText(objects.pid_status, pid_tuner::statusText());
+}
+
 } // namespace pid_ui
+
+
+
+
 
 // Native Actions in generated actions.h.
 extern "C" {
@@ -69,14 +228,33 @@ void action_pid_increment_changed(lv_event_t*) {
     pid_tuner::cycleIncrement();
     pid_ui::refresh();
 }
-void action_pid_controller_changed(lv_event_t*) {
-    if (objects.pid_controller && pid_tuner::selectController(
-            lv_dropdown_get_selected(objects.pid_controller))) {
-        pid_ui::refresh();
-    }
+
+void action_pid_controller_changed(lv_event_t *) {
+  if (objects.pid_controller &&
+      pid_tuner::selectController(
+          lv_dropdown_get_selected(objects.pid_controller))) {
+
+    pid_ui::clearChart();
+    pid_ui::refresh();
+  }
 }
+
 void action_pid_reset(lv_event_t*) { pid_tuner::reset(); pid_ui::refresh(); }
 void action_pid_save(lv_event_t*) { pid_tuner::save(); pid_ui::refresh(); }
-void action_pid_run(lv_event_t*) { pid_tuner::requestTest(); pid_ui::refresh(); }
 void action_pid_stop(lv_event_t*) { pid_tuner::requestStop(); pid_ui::refresh(); }
+
+void action_pid_run(lv_event_t *) {
+  if (pid_tuner::response().running)
+    return;
+
+  pid_tuner::requestTest();
+
+  if (pid_tuner::response().running) {
+    pid_ui::clearChart();
+    startTime = lv_tick_get();
+  }
+
+  pid_ui::refresh();
+}
+
 } // extern "C"
