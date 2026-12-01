@@ -62,21 +62,18 @@ void selectionStatus() {
 }
 bool practiceAllowed() {
   return driverReady.load() && !pros::competition::is_disabled() &&
-      !pros::competition::is_autonomous() && !pros::competition::is_connected() &&
-      robot::controller.is_connected() == 1 &&
-      robot::controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y) == 1 &&
-      std::abs(robot::controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y)) <= 5 &&
-      std::abs(robot::controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)) <= 5;
+      !pros::competition::is_autonomous() && !pros::competition::is_connected(); //&&
+      //robot::controller.is_connected() == 1 &&
+      //robot::controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y) == 1 &&
+      //std::abs(robot::controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y)) <= 5 &&
+      //std::abs(robot::controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)) <= 5;
 }
 void stopDrive() {
   robot::left_motors.move(0);
   robot::right_motors.move(0);
 }
 void stopMechanisms() {
-  robot::intake.move(0);
-  robot::claw.move(0);
   robot::lift.move_velocity(0);
-  robot::wrist.move_velocity(0);
 }
 void finish(State result, const char* text) {
   stopDrive();

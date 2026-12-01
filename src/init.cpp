@@ -7,31 +7,29 @@ namespace robot {
 
     // motor groups
     pros::MotorGroup left_motors(
-        {-5, -20, -7},
+        {-11, 12, -13},
         pros::MotorGearset::blue); // left motor group - ports 5
                                 // (reversed), 20 (reversed), 7 (reversed)
     pros::MotorGroup right_motors(
-        {10, 16, 18},
+        {18, -19, 20},
         pros::MotorGearset::blue); // right motor group - ports 10, 16, 18
 
-    pros::Motor intake(13, pros::MotorGearset::blue); // intake motor - port 13
     pros::MotorGroup
-        lift({3, -2},
-            pros::MotorGearset::blue); // lift motor group - ports 3, 2 (reversed)
-    pros::Motor claw(8, pros::MotorGearset::blue);   // claw motor - port 8
-    pros::Motor wrist(19, pros::MotorGearset::blue); // wrist motor - port 19
+        lift({5, 6, -7},
+            pros::MotorGearset::green); // lift motor group - ports 5, 6 (reversed), 7
 
+    pros::ADIDigitalOut claw({8, 'A'}); // claw piston - smart port 8, ADI port A
     // extra encoder on lift - port 4
     pros::Rotation liftEnc(4);
 
     // Inertial Sensor on port 1
-    pros::Imu imu(1);
+    pros::Imu imu(10);
 
     // tracking wheels
     // horizontal tracking wheel encoder. Rotation sensor, port 11, reversed
-    pros::Rotation horizontalEnc(-11);
+    pros::Rotation horizontalEnc(-14);
     // vertical tracking wheel encoder. Rotation sensor, port 12, not reversed
-    pros::Rotation verticalEnc(12);
+    pros::Rotation verticalEnc(15);
     // horizontal tracking wheel. 2.75" diameter, 5.75" offset, back of the robot
     // (negative)
     lemlib::TrackingWheel horizontal(&horizontalEnc, lemlib::Omniwheel::NEW_275,
@@ -53,9 +51,9 @@ namespace robot {
     // lateral motion controller
     // Modify in pid_tuner.cpp
     lemlib::ControllerSettings
-        linearController(8,  // proportional gain (kP)
-                        0,   // integral gain (kI)
-                        5,   // derivative gain (kD)
+        linearController(3,  // proportional gain (kP)
+                        1,   // integral gain (kI)
+                        2,   // derivative gain (kD)
                         3,   // anti windup
                         1,   // small error range, in inches
                         100, // small error range timeout, in milliseconds

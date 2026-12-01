@@ -12,7 +12,7 @@ void autons::allianceGoal() {
    */
 
   // set assembly motors to lock position when not moving
-  wrist.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+
   lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
   // reset the pose of the robot to the known starting position
@@ -28,10 +28,10 @@ void autons::allianceGoal() {
   chassis.moveToPoint(-48, -32, 4000, {.forwards = false, .maxSpeed = 70});
 
   // move the wrist to goal position 800 (in decadegrees)
-  wrist.move_relative(800, 127);
+
 
   // outtake preload pin
-  claw.move_relative(-1000, 127);
+
 
   // wait until the movement is done
   chassis.waitUntilDone();

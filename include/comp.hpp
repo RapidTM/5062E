@@ -16,9 +16,7 @@ namespace robot {
     extern pros::MotorGroup right_motors;
     extern pros::MotorGroup lift;
 
-    extern pros::Motor intake;
-    extern pros::Motor claw;
-    extern pros::Motor wrist;
+    extern pros::ADIDigitalOut claw;
 
     extern pros::Rotation liftEnc;
 
