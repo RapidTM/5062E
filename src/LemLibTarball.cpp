@@ -1,9 +1,11 @@
 #include "lemlib-tarball/api.hpp"
 #include "lemlib/logger/logger.hpp"
+#include <algorithm>
 
 namespace lemlib_tarball {
 
 Decoder::Decoder(const asset &tarball) {
+  if (!tarball.buf || tarball.size == 0) return;
   const std::string tarball_str =
       std::string(reinterpret_cast<const char *>(tarball.buf), tarball.size);
 
@@ -17,6 +19,12 @@ Decoder::Decoder(const asset &tarball) {
   while ((delimiter_pos = tarball_str.find('\n', pos)) != std::string::npos) {
     std::string line = tarball_str.substr(
         pos, delimiter_pos - pos); // processed substring without \n
+
+    // Jerry.io exports may have Windows CRLF line endings.
+    // Trim the carriage return from the header/name, not the asset offsets.
+    if (!line.empty() && line.back() == '\r') {
+      line.pop_back();
+    }
 
     if (line.starts_with("#") && recording_path) {
       std::size_t path_content_end = pos;
