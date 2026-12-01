@@ -15,7 +15,7 @@ constexpr double pi = 3.141592653589793;
 
 // This is a separate, reduced-output practice controller. It never changes
 // the autonomous chassis's internal PIDs. Review on a simulator first.
-constexpr double outputLimit = 30.0; // command units, not a speed guarantee
+constexpr double outputLimit = 127.0; // command units, not a speed guarantee
 constexpr double outputStep = 3.0;  // maximum change per 10 ms update
 constexpr uint32_t updatePeriodMs = 10;
 constexpr uint32_t queueLifetimeMs = 250;
