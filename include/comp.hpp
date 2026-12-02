@@ -10,13 +10,15 @@ namespace robot {
     void auton();
     void opcontrol();
 
+    extern bool clawState;
+
     extern pros::Controller controller;
 
     extern pros::MotorGroup left_motors;
     extern pros::MotorGroup right_motors;
     extern pros::MotorGroup lift;
 
-    extern pros::ADIDigitalOut claw;
+    extern pros::adi::DigitalOut claw;
 
     extern pros::Rotation liftEnc;
 

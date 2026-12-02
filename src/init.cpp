@@ -52,12 +52,12 @@ namespace robot {
     // lateral motion controller
     // Modify in pid_tuner.cpp
     lemlib::ControllerSettings
-        linearController(3,  // proportional gain (kP)
-                        1,   // integral gain (kI)
-                        2,   // derivative gain (kD)
+        linearController(3.700,  // proportional gain (kP)
+                        0.600,   // integral gain (kI)
+                        2.360,   // derivative gain (kD)
                         3,   // anti windup
                         1,   // small error range, in inches
-                        100, // small error range timeout, in milliseconds
+                        200, // small error range timeout, in milliseconds
                         3,   // large error range, in inches
                         500, // large error range timeout, in milliseconds
                         20   // maximum acceleration (slew)
