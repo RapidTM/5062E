@@ -18,8 +18,7 @@ namespace robot {
         lift({5, 6, -7},
             pros::MotorGearset::green); // lift motor group - ports 5, 6 (reversed), 7
 
-    bool clawState = false;
-    pros::adi::DigitalOut claw({8, 'A'}, clawState); // claw piston - smart port 8, ADI port A
+    pros::adi::DigitalOut claw({8, 'A'}, false); // claw piston - smart port 8, ADI port A
     
     // extra encoder on lift - port 4
     pros::Rotation liftEnc(4);

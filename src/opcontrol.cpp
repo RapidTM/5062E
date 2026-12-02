@@ -7,8 +7,7 @@ void robot::opcontrol() {
   // set assembly motors to lock position when not moving
   lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
-  bool clawFwd = false;
-  bool clawRev = false;
+  bool clawState = false;
 
   // controller
   // loop to continuously update motors
@@ -40,10 +39,9 @@ void robot::opcontrol() {
       lift.move_velocity(0);
     }
 
-    // double toggle for claw control - A for forward, B for reverse, otherwise
-    // stop (no lock) (it's janky!)
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
-    clawState = !clawState;
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
+      claw.set_value(!clawState);
+      clawState = !clawState;
     }
 
     // goal height macro - X button for goal height 17000 (in centidegrees)
