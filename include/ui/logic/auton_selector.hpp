@@ -7,17 +7,18 @@ namespace auton_selector {
 struct Routine {
     const char* name;
     const char* description;
-    void (*run)();
+    void (*file_loc)();
 };
 
+// Create object structure that holdes Routines to display on the ui
 struct RoutineTable {
     const Routine* data;
     std::size_t count;
 };
 
 // Defined alongside the autonomous routines in auton.cpp.
-RoutineTable routines();
-std::size_t selected();
+RoutineTable routines(); // table storing all valid routines
+std::size_t selected(); // index
 bool selectionLocked();
 bool confirm(std::size_t index);
 void runSelected();
