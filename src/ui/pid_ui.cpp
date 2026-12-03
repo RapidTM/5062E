@@ -1,7 +1,7 @@
 #include "ui/pid_ui.hpp"
 #include "generated/actions.h"
 #include "generated/screens.h"
-#include "pid_tuner.hpp"
+#include "ui/logic/pid_tuner.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

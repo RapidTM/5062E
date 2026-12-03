@@ -1,8 +1,9 @@
 #include "ui/auton_ui.hpp"
-#include "auton_selector.hpp"
 #include "generated/actions.h"
 #include "generated/screens.h"
+#include "ui/logic/auton_selector.hpp"
 #include <string>
+
 
 namespace {
 std::size_t preview = 0; // Accessed only from the LVGL/UI task.

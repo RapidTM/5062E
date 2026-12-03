@@ -3,6 +3,7 @@
 #include <cstddef>
 
 namespace auton_selector {
+// Create Structure for auton Routines
 struct Routine {
     const char* name;
     const char* description;

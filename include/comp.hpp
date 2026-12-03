@@ -1,5 +1,5 @@
 #include "lemlib/api.hpp" // IWYU pragma: keep
-#include "pid_tuner.hpp"
+#include "ui/logic/pid_tuner.hpp"
 #pragma once
 
 /**

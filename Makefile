@@ -16,7 +16,8 @@ WARNFLAGS+=
 EXTRA_CFLAGS=-I"$(INCDIR)"
 EXTRA_CXXFLAGS=-I"$(INCDIR)"
 
-# Set to 1 to enable hot/cold linking
+# Set to 0 to use monolthic builds
+# Set to 1 to use hot/cold linking
 USE_PACKAGE:=0
 
 # Add libraries you do not wish to include in the cold image here

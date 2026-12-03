@@ -1,8 +1,9 @@
 #include "main.h"
 #include "comp.hpp"
 #include "lemlib/api.hpp" // IWYU pragma: keep
+#include "ui/logic/pid_tuner.hpp"
 #include "ui/ui.hpp"
-#include "pid_tuner.hpp"
+
 
 /**
  * Initializes PROS and LemLib objects. This occurs as soon as the program is

@@ -1,6 +1,7 @@
-#include "comp.hpp"
 #include "autons.hpp"
-#include "auton_selector.hpp"
+#include "comp.hpp"
+#include "ui/logic/auton_selector.hpp"
+
 
 // Register only complete, tested routines here. The dropdown is generated
 // from this table; no EEZ changes are needed to add entries.

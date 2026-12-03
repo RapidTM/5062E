@@ -4,9 +4,10 @@
 #include "liblvgl/misc/lv_area.h"
 #include "lvgl_compat.h"
 #include "main.h"
-#include "pid_tuner.hpp"
-#include "ui/pid_ui.hpp"
 #include "ui/auton_ui.hpp"
+#include "ui/logic/pid_tuner.hpp"
+#include "ui/pid_ui.hpp"
+
 
 namespace ui {
 static void tick(lv_timer_t*) {
