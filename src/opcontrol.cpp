@@ -12,6 +12,12 @@ void robot::opcontrol() {
   // controller
   // loop to continuously update motors
   while (true) {
+    // Don't allow opcontrol during PID testing
+    if (pid_tuner::serviceMotion()) {
+      pros::delay(10);
+      continue;
+    }
+
     // get joystick positions
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
     int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
@@ -45,7 +51,7 @@ void robot::opcontrol() {
     }
 
     // goal height macro - X button for goal height 17000 (in centidegrees)
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+    /*if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
       while (liftEnc.get_position() < 17000) {
         lift.move(90);
         // pros::delay(200);
@@ -56,6 +62,6 @@ void robot::opcontrol() {
         // pros::delay(200);
         // wrist.move_absolute(0, 127);
       }
-    }
+    }*/
   }
 }
