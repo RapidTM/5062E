@@ -27,17 +27,17 @@ namespace robot {
     pros::Imu imu(10);
 
     // tracking wheels
-    // horizontal tracking wheel encoder. Rotation sensor, port 11, reversed
-    pros::Rotation horizontalEnc(-14);
+    // horizontal tracking wheel encoder. Rotation sensor, port 11, not reversed
+    pros::Rotation horizontalEnc(14);
     // vertical tracking wheel encoder. Rotation sensor, port 12, not reversed
     pros::Rotation verticalEnc(15);
-    // horizontal tracking wheel. 2.75" diameter, 5.75" offset, back of the robot
-    // (negative)
-    lemlib::TrackingWheel horizontal(&horizontalEnc, lemlib::Omniwheel::NEW_275,
-                                    -5.75);
+    // horizontal tracking wheel. 2.75" diameter, 5.75" offset, front of the robot
+    // (positive)
+    lemlib::TrackingWheel horizontal(&horizontalEnc, lemlib::Omniwheel::NEW_2,
+                                    .5);
     // vertical tracking wheel. 2.75" diameter, 2.5" offset, left of the robot
     // (negative)
-    lemlib::TrackingWheel vertical(&verticalEnc, lemlib::Omniwheel::NEW_275, -2.5);
+    lemlib::TrackingWheel vertical(&verticalEnc, lemlib::Omniwheel::NEW_2, -.5);
 
     // drivetrain settings
     lemlib::Drivetrain drivetrain(
@@ -52,9 +52,9 @@ namespace robot {
     // lateral motion controller
     // Modify in pid_tuner.cpp
     lemlib::ControllerSettings
-        linearController(3.700,  // proportional gain (kP)
-                        0.600,   // integral gain (kI)
-                        2.360,   // derivative gain (kD)
+        linearController(4.400,  // proportional gain (kP)
+                        0.250,   // integral gain (kI)
+                        2.860,   // derivative gain (kD)
                         3,   // anti windup
                         1,   // small error range, in inches
                         200, // small error range timeout, in milliseconds
