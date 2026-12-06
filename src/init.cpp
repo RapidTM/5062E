@@ -15,20 +15,20 @@ namespace robot {
         pros::MotorGearset::blue); // right motor group - ports 10, 16, 18
 
     pros::MotorGroup
-        lift({5, 6, -7},
+        lift({-5, -6, 7},
             pros::MotorGearset::green); // lift motor group - ports 5, 6 (reversed), 7
 
     pros::adi::DigitalOut claw({8, 'A'}, false); // claw piston - smart port 8, ADI port A
     
     // extra encoder on lift - port 4
-    pros::Rotation liftEnc(4);
+    pros::Rotation liftEnc(-4);
 
     // Inertial Sensor on port 1
     pros::Imu imu(10);
 
     // tracking wheels
     // horizontal tracking wheel encoder. Rotation sensor, port 11, not reversed
-    pros::Rotation horizontalEnc(14);
+    pros::Rotation horizontalEnc(-14);
     // vertical tracking wheel encoder. Rotation sensor, port 12, not reversed
     pros::Rotation verticalEnc(15);
     // horizontal tracking wheel. 2.75" diameter, 5.75" offset, front of the robot
@@ -65,9 +65,9 @@ namespace robot {
 
     // angular motion controller
     lemlib::ControllerSettings
-        angularController(2,   // proportional gain (kP)
-                        .5,  // integral gain (kI)
-                        10,  // derivative gain (kD)
+        angularController(1.200,   // proportional gain (kP)
+                        0.100,  // integral gain (kI)
+                        2.000,  // derivative gain (kD)
                         3,   // anti windup
                         1,   // small error range, in degrees
                         100, // small error range timeout, in milliseconds
