@@ -4,33 +4,45 @@
 
 namespace auton_selector {
 namespace {
-std::atomic<std::size_t> confirmed{0};
-}
+// Create object to store index of confirmed routine
+std::atomic<std::size_t> confirmedRoutine{0};
+} // namespace
 
-std::size_t selected() {
-    return confirmed.load();
-}
+// Returns index of confirmed routine
+std::size_t selected() { return confirmedRoutine.load(); }
 
+// Allow routine selection changes only when robot is disabled and not in
+// an active field or comp auton.
 bool selectionLocked() {
-    // Allow configuration on the bench without field control. Never change
-    // the confirmed selection during enabled autonomous or a field match.
-    return !pros::competition::is_disabled() &&
-           (pros::competition::is_connected() ||
-            pros::competition::is_autonomous());
+  // Allow configuration on the bench without field control. Never change
+  // the confirmed selection during enabled autonomous or a field match.
+  return !pros::competition::is_disabled() &&
+         (pros::competition::is_connected() ||
+          pros::competition::is_autonomous());
 }
 
+// Validates that index is the correct confirmed routine and that the robot is
+// enabled.
 bool confirm(std::size_t index) {
-    const auto table = routines();
-    if (index >= table.count || selectionLocked()) return false;
-    confirmed.store(index);
-    return true;
+  // Copy routinetable in auton.cpp
+  const auto table = routines();
+
+  // Validate index
+  if (index >= table.count || selectionLocked())
+    return false;
+  confirmedRoutine.store(index);
+  return true;
 }
 
+//
 void runSelected() {
-    const auto table = routines();
-    const auto index = selected(); // Snapshot once at autonomous entry.
-    if (index < table.count && table.data[index].run) {
-        table.data[index].run();
-    }
+  const auto table = routines();
+  const auto index = selected(); // Snapshot once at autonomous entry.
+
+  // Checks that index is within table and that the selected auton has a file
+  // location.
+  if (index < table.count && table.data[index].file_loc) {
+    table.data[index].file_loc(); // Run auton
+  }
 }
 } // namespace auton_selector
