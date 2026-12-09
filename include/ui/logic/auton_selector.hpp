@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <atomic>
 
 namespace auton_selector {
 // Structure for auton Routines
@@ -20,5 +21,4 @@ struct RoutineTable {
 RoutineTable routines(); // table storing all declared routines
 std::size_t selected();  // index
 bool confirm(std::size_t index);
-void runSelected();
 } // namespace auton_selector

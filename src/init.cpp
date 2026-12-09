@@ -108,13 +108,4 @@ lemlib::Chassis chassis(drivetrain, linear_pid, angluar_pid, sensors,
 void init() {
   chassis.calibrate(); // Set zero
 }
-
-// Checks if the robot is safe to move automatically.
-// Allow motion only when robot is disabled and not in an active field or auton
-// mode.
-bool clearedToMove() {
-  return !pros::competition::is_disabled() &&
-         (pros::competition::is_connected() ||
-          pros::competition::is_autonomous());
-}
 } // namespace robot
