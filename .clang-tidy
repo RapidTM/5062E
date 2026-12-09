@@ -1,0 +1,51 @@
+
+Checks: '-*,readability-identifier-naming'
+
+# Only report naming issues in project source and headers.
+HeaderFilterRegex: '.*[/\\](src|include)[/\\].*'
+
+# Ignore third-party headers.
+ExcludeHeaderFilterRegex: '[/\\](pros|lemlib|lvgl|okapi)[/\\]'
+
+CheckOptions:
+  # Classes and structs: CamelCase
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+
+  # Functions and methods: camelBack
+  - key: readability-identifier-naming.FunctionCase
+    value: camelBack
+  - key: readability-identifier-naming.MethodCase
+    value: camelBack
+  - key: readability-identifier-naming.ClassMethodCase
+    value: camelBack
+
+  # Variables and parameters: lower_case
+  - key: readability-identifier-naming.VariableCase
+    value: lower_case
+  - key: readability-identifier-naming.LocalVariableCase
+    value: lower_case
+  - key: readability-identifier-naming.GlobalVariableCase
+    value: lower_case
+  - key: readability-identifier-naming.MemberCase
+    value: lower_case
+  - key: readability-identifier-naming.ParameterCase
+    value: lower_case
+
+  # Allow conventional PID gain names
+  - key: readability-identifier-naming.VariableIgnoredRegexp
+    value: '^k[PID]$'
+  - key: readability-identifier-naming.LocalVariableIgnoredRegexp
+    value: '^k[PID]$'
+  - key: readability-identifier-naming.GlobalVariableIgnoredRegexp
+    value: '^k[PID]$'
+  - key: readability-identifier-naming.MemberIgnoredRegexp
+    value: '^k[PID]$'
+  - key: readability-identifier-naming.ParameterIgnoredRegexp
+    value: '^k[PID]$'
+
+  # Allow misc PROS functions
+  - key: readability-identifier-naming.FunctionIgnoredRegexp
+    value: '^competition_initialize$'

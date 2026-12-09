@@ -4,7 +4,6 @@
 #include "ui/logic/pid_tuner.hpp"
 #include "ui/ui.hpp"
 
-
 /**
  * Initializes PROS and LemLib objects. This occurs as soon as the program is
  * started.
@@ -20,6 +19,7 @@
 void initialize() {
   // Declared in 'init.cpp'
   robot::init();
+  robot::lift_enc.reset_position();
   // Declared in 'generated/ui.cpp'
   ui::init();
 }
@@ -34,13 +34,11 @@ void disabled() { pid_tuner::abortMotionTest(); }
  */
 void competition_initialize() { pid_tuner::abortMotionTest(); }
 
-
 /**
  * Runs during auto
  */
 void autonomous() {
   pid_tuner::abortMotionTest();
-  // Declared in 'auton.cpp'
   robot::auton();
 }
 

@@ -8,9 +8,8 @@
 #include "ui/logic/pid_tuner.hpp"
 #include "ui/pid_ui.hpp"
 
-
 namespace ui {
-static void tick(lv_timer_t*) {
+static void tick(lv_timer_t *) {
   ui_tick();
   pid_ui::tick();
   auton_ui::tick();

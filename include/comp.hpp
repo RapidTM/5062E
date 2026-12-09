@@ -6,24 +6,30 @@
  * List all robot objects that may be used outside of 'init.cpp'
  */
 namespace robot {
-    void init();
-    void auton();
-    void opcontrol();
+void init();
+void auton();
+void opcontrol();
 
-    extern bool clawState;
+extern bool claw_state;
 
-    extern pros::Controller controller;
+extern pros::Controller controller;
 
-    extern pros::MotorGroup left_motors;
-    extern pros::MotorGroup right_motors;
-    extern pros::MotorGroup lift;
+extern pros::MotorGroup left_motors;
+extern pros::MotorGroup right_motors;
+extern pros::MotorGroup lift;
 
-    extern pros::adi::DigitalOut claw;
+extern pros::adi::DigitalOut claw;
 
-    extern pros::Rotation liftEnc;
+extern pros::Rotation lift_enc;
 
-    extern lemlib::Chassis chassis;
+extern lemlib::Chassis chassis;
 
-    extern lemlib::ControllerSettings linearController;
-    extern lemlib::ControllerSettings angularController;
+extern lemlib::ControllerSettings linear_pid;
+extern lemlib::ControllerSettings angluar_pid;
+
+bool clearedToMove();
 } // namespace robot
+
+namespace error {}
+
+namespace safety {}

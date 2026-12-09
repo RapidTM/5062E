@@ -1,0 +1,19 @@
+
+Index:
+  Background: Build
+
+Diagnostics:
+  UnusedIncludes: None
+
+---
+
+# Silence diagnostics when working directly in
+# third-party libraries.
+If:
+  PathMatch:
+    - '^(include|src)/(pros|lemlib|lvgl|okapi|third_party|vendor)/.*'
+
+Diagnostics:
+  Suppress: '*'
+  ClangTidy:
+    Remove: '*'

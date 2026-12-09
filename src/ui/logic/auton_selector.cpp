@@ -5,11 +5,11 @@
 namespace auton_selector {
 namespace {
 // Create object to store index of confirmed routine
-std::atomic<std::size_t> confirmedRoutine{0};
+std::atomic<std::size_t> confirmed_routine{0};
 } // namespace
 
 // Returns index of confirmed routine
-std::size_t selected() { return confirmedRoutine.load(); }
+std::size_t selected() { return confirmed_routine.load(); }
 
 // Allow routine selection changes only when robot is disabled and not in
 // an active field or comp auton.
@@ -30,7 +30,7 @@ bool confirm(std::size_t index) {
   // Validate index
   if (index >= table.count || selectionLocked())
     return false;
-  confirmedRoutine.store(index);
+  confirmed_routine.store(index);
   return true;
 }
 

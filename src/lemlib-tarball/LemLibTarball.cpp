@@ -5,7 +5,8 @@
 namespace lemlib_tarball {
 
 Decoder::Decoder(const asset &tarball) {
-  if (!tarball.buf || tarball.size == 0) return;
+  if (!tarball.buf || tarball.size == 0)
+    return;
   const std::string tarball_str =
       std::string(reinterpret_cast<const char *>(tarball.buf), tarball.size);
 

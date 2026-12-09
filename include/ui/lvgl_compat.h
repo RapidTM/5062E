@@ -1,5 +1,4 @@
 #pragma once
-
 #include "liblvgl/lvgl.h"
 
 #if LVGL_VERSION_MAJOR == 9
