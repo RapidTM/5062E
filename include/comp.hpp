@@ -28,6 +28,7 @@ extern lemlib::ControllerSettings linear_pid;
 extern lemlib::ControllerSettings angluar_pid;
 
 bool clearedToMove();
+int cdegToInches(const int cdeg);
 } // namespace robot
 
 namespace error {}

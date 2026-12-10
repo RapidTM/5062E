@@ -1,5 +1,6 @@
 #include "comp.hpp"
 #include "lemlib/api.hpp" // IWYU pragma: keep
+#include "lemlib/chassis/trackingWheel.hpp"
 
 namespace robot {
 // controller
@@ -24,6 +25,9 @@ pros::adi::DigitalOut claw({8, 'A'},
 // extra encoder on lift - port 4
 pros::Rotation lift_enc(-4);
 
+const int conv_factor = 3.75/36000*2;
+int cdegToInches(const int cdeg) { return cdeg * conv_factor; }
+
 // Inertial Sensor on port 1
 pros::Imu imu(10);
 
@@ -34,10 +38,10 @@ pros::Rotation horiz_enc(-14);
 pros::Rotation vert_enc(15);
 // horizontal tracking wheel. 2.75" diameter, 5.75" offset, front of the robot
 // (positive)
-lemlib::TrackingWheel horizontal(&horiz_enc, lemlib::Omniwheel::NEW_2, .5);
+lemlib::TrackingWheel horizontal(&horiz_enc, 1.96, .5);
 // vertical tracking wheel. 2.75" diameter, 2.5" offset, left of the robot
 // (negative)
-lemlib::TrackingWheel vertical(&vert_enc, lemlib::Omniwheel::NEW_2, -.5);
+lemlib::TrackingWheel vertical(&vert_enc, 1.96, -.5);
 
 // drivetrain settings
 lemlib::Drivetrain drivetrain(
@@ -56,9 +60,9 @@ lemlib::ControllerSettings
                0.250, // integral gain (kI)
                2.860, // derivative gain (kD)
                3,     // anti windup
-               1,     // small error range, in inches
+               .2,     // small error range, in inches
                200,   // small error range timeout, in milliseconds
-               3,     // large error range, in inches
+               .2,     // large error range, in inches
                500,   // large error range timeout, in milliseconds
                20     // maximum acceleration (slew)
     );

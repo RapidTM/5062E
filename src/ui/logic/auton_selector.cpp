@@ -15,9 +15,9 @@ bool robot::clearedToMove() {
 }
 namespace auton_selector {
 namespace {
-  // Create object to store index of confirmed routine
-  std::atomic<std::size_t> confirmed_routine_index{0};
-}
+// Create object to store index of confirmed routine
+std::atomic<std::size_t> confirmed_routine_index{0};
+} // namespace
 
 void writeAutonIndex(std::size_t value) {
   FILE *file = fopen("/usd/auton.txt", "w");
@@ -37,9 +37,7 @@ int readAutonIndex() {
   return var;
 }
 
-void storeAutonIndex() {
-  confirmed_routine_index
-}
+void initAutonIndex() { confirmed_routine_index.store(readAutonIndex()); }
 
 // Returns index of confirmed routine
 std::size_t selected() { return confirmed_routine_index.load(); }

@@ -22,7 +22,7 @@ void refresh() {
   if (confirmed >= table.count)
     return; // End if confirmed index is invalid
 
-  const bool locked = !robot::clearedToMove();
+  const bool locked = robot::clearedToMove();
 
   // Edit ui for the preview and confirmation
   lv_label_set_text(objects.auton_description,
