@@ -22,7 +22,7 @@ void initialize() {
   // Declared in 'init.cpp'
   robot::init();
   robot::lift_enc.reset_position();
-  auton_selector::initAutonIndex();
+  //auton_selector::initAutonIndex();
   
   // Declared in 'generated/ui.cpp'
   ui::init();

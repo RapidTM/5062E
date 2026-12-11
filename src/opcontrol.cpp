@@ -28,13 +28,13 @@ void robot::opcontrol() {
     // stop (lock)
     const int lift_pos = robot::cdegToInches(lift_enc.get_position());
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1) &&
-        lift_pos < robot::cdegToInches(207000)) {
+        lift_pos < robot::cdegToInches(27000)) {
       lift.move(127);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2) &&
                lift_pos > robot::cdegToInches(200)) {
       lift.move(-127);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_LEFT) &&
-               lift_pos < robot::cdegToInches(207000)) {
+               lift_pos < robot::cdegToInches(27000)) {
       lift.move(60);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT) &&
                lift_pos > robot::cdegToInches(200)) {

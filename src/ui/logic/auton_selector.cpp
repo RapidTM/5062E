@@ -70,7 +70,7 @@ bool confirm(std::size_t index) {
 
   // Save index
   confirmed_routine_index.store(index);
-  writeAutonIndex(index);
+  //writeAutonIndex(index);
   return true;
 }
 
