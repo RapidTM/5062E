@@ -17,15 +17,14 @@ void autons::allianceGoal() {
   bool claw_state = false;
 
   // reset the pose of the robot to the known starting position
-  chassis.setPose(-61.75, -60.5, 90);
+  chassis.setPose(-60.6, 50, 270);
 
   // turn towards, then drive to -32, -48 with speed limit 70
-  chassis.turnToPoint(-32, -48, 500, {.maxSpeed = 70});
-  chassis.moveToPoint(-32, -48, 1000, {.maxSpeed = 70});
+  chassis.turnToPoint(-40, 50, 500, {.forwards = false, .maxSpeed = 70});
+  chassis.moveToPoint(-40, 50, 1000, {.forwards = false, .maxSpeed = 70});
 
-  // turn towards, then drive to -45, -48 backwards with speed limit 70
-  chassis.turnToPoint(-45, -48, 1000, {.forwards = false, .maxSpeed = 70});
-  chassis.moveToPoint(-45, -48, 1000, {.forwards = false, .maxSpeed = 70});
+  // move to -47, 31.5 at 180 deg with speed limit 100 (boomerang)
+  chassis.moveToPose(-47, 31.5, 180, 2000, {.maxSpeed = 100});
 
   // generic lift function - just above alliance goal
   int lift_pos = lift_enc.get_position();
@@ -37,6 +36,7 @@ void autons::allianceGoal() {
   }
   lift.move(0);
 
+  /*
   // turn towards, then drive to -48, -28 backwards with speed limit 100
   chassis.turnToPoint(-45, -28, 2000, {.maxSpeed = 100});
   chassis.moveToPoint(-45, -28, 2000, {.maxSpeed = 100});
@@ -52,6 +52,7 @@ void autons::allianceGoal() {
   lift.move(0);
   pros::delay(500);
 
+  */
   // score preload pin
   claw.set_value(!claw_state);
   claw_state = !claw_state;

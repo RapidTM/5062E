@@ -53,9 +53,9 @@ lemlib::Drivetrain drivetrain(
     // lateral motion controller
     // Modify in pid_tuner.cpp
     lemlib::ControllerSettings
-        linearController(4.400,  // proportional gain (kP)
-                        0.250,   // integral gain (kI)
-                        2.860,   // derivative gain (kD)
+        linearController(4.000,  // proportional gain (kP)
+                        0.000,   // integral gain (kI)
+                        6.000,   // derivative gain (kD)
                         3,   // anti windup
                         .2,   // small error range, in inches
                         300, // small error range timeout, in milliseconds
