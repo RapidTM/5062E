@@ -27,17 +27,18 @@ pros::Rotation lift_enc(-4);
 // Inertial Sensor on port 1
 pros::Imu imu(10);
 
-// tracking wheels
-// horizontal tracking wheel encoder. Rotation sensor, port 11, not reversed
-pros::Rotation horiz_enc(-14);
-// vertical tracking wheel encoder. Rotation sensor, port 12, not reversed
-pros::Rotation vert_enc(15);
-// horizontal tracking wheel. 2.75" diameter, 5.75" offset, front of the robot
-// (positive)
-lemlib::TrackingWheel horizontal(&horiz_enc, lemlib::Omniwheel::NEW_2, .5);
-// vertical tracking wheel. 2.75" diameter, 2.5" offset, left of the robot
-// (negative)
-lemlib::TrackingWheel vertical(&vert_enc, lemlib::Omniwheel::NEW_2, -.5);
+    // tracking wheels
+    // horizontal tracking wheel encoder. Rotation sensor, port 11, not reversed
+    pros::Rotation horizontalEnc(-14);
+    // vertical tracking wheel encoder. Rotation sensor, port 12, not reversed
+    pros::Rotation verticalEnc(15);
+    // horizontal tracking wheel. 2.75" diameter, 5.75" offset, front of the robot
+    // (positive)
+    lemlib::TrackingWheel horizontal(&horizontalEnc, 1.98,
+                                    .5);
+    // vertical tracking wheel. 2.75" diameter, 2.5" offset, left of the robot
+    // (negative)
+    lemlib::TrackingWheel vertical(&verticalEnc, 1.98, -.5);
 
 // drivetrain settings
 lemlib::Drivetrain drivetrain(
@@ -49,32 +50,32 @@ lemlib::Drivetrain drivetrain(
     2 // horizontal drift is 2. If we had traction wheels, it would have been 8
 );
 
-// lateral motion controller
-// Modify in pid_tuner.cpp
-lemlib::ControllerSettings
-    linear_pid(4.400, // proportional gain (kP)
-               0.250, // integral gain (kI)
-               2.860, // derivative gain (kD)
-               3,     // anti windup
-               1,     // small error range, in inches
-               200,   // small error range timeout, in milliseconds
-               3,     // large error range, in inches
-               500,   // large error range timeout, in milliseconds
-               20     // maximum acceleration (slew)
-    );
+    // lateral motion controller
+    // Modify in pid_tuner.cpp
+    lemlib::ControllerSettings
+        linearController(4.400,  // proportional gain (kP)
+                        0.250,   // integral gain (kI)
+                        2.860,   // derivative gain (kD)
+                        3,   // anti windup
+                        .2,   // small error range, in inches
+                        300, // small error range timeout, in milliseconds
+                        .5,   // large error range, in inches
+                        600, // large error range timeout, in milliseconds
+                        20   // maximum acceleration (slew)
+        );
 
-// angular motion controller
-lemlib::ControllerSettings
-    angluar_pid(1.200, // proportional gain (kP)
-                0.100, // integral gain (kI)
-                2.000, // derivative gain (kD)
-                3,     // anti windup
-                1,     // small error range, in degrees
-                100,   // small error range timeout, in milliseconds
-                3,     // large error range, in degrees
-                500,   // large error range timeout, in milliseconds
-                0      // maximum acceleration (slew)
-    );
+    // angular motion controller
+    lemlib::ControllerSettings
+        angularController(1.200,   // proportional gain (kP)
+                        0.400,  // integral gain (kI)
+                        8.000,  // derivative gain (kD)
+                        3,   // anti windup
+                        .5,   // small error range, in degrees
+                        200, // small error range timeout, in milliseconds
+                        3,   // large error range, in degrees
+                        500, // large error range timeout, in milliseconds
+                        5    // maximum acceleration (slew)
+        );
 
 // sensors for odometry
 lemlib::OdomSensors sensors(&vertical, // vertical tracking wheel
