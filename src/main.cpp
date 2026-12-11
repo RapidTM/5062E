@@ -23,8 +23,9 @@ void initialize() {
   robot::init();
   robot::lift_enc.reset_position();
   auton_selector::initAutonIndex();
-      // Declared in 'generated/ui.cpp'
-      ui::init();
+  
+  // Declared in 'generated/ui.cpp'
+  ui::init();
 }
 
 /**

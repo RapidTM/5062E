@@ -2,6 +2,7 @@
 #include "comp.hpp"
 #include "pros/misc.hpp"
 #include <atomic>
+#include <cstddef>
 #include <cstdio>
 #include <string>
 
@@ -20,7 +21,7 @@ std::atomic<std::size_t> confirmed_routine_index{0};
 } // namespace
 
 void writeAutonIndex(std::size_t value) {
-  FILE *file = fopen("/usd/auton.txt", "w");
+  FILE *file = fopen("/usd/confirmed_auton.txt", "w");
   if (file != nullptr) {
     fprintf(file, "%zu", value);
     fclose(file);
@@ -29,7 +30,7 @@ void writeAutonIndex(std::size_t value) {
 
 int readAutonIndex() {
   std::size_t var = 0;
-  FILE *file = fopen("/usd/auton.txt", "r");
+  FILE *file = fopen("/usd/confirmed_auton.txt", "r");
   if (file != nullptr) {
     fscanf(file, "%zu", &var);
     fclose(file);
@@ -37,10 +38,27 @@ int readAutonIndex() {
   return var;
 }
 
-void initAutonIndex() { confirmed_routine_index.store(readAutonIndex()); }
+void initAutonIndex() {
+  // Open file
+  FILE *file = fopen("/usd/confirmed_auton.txt", "r");
+
+  // If file doesn't exist, make it
+  if (file == nullptr) {
+    FILE *file = fopen("/usd/confirmed_auton.txt", "w");
+    fprintf(file, "%zu", confirmed_routine_index.load());
+  } else {
+    std::size_t var = 0;
+    fscanf(file, "%zu", &var);
+    fclose(file);
+    confirmed_routine_index.store(var);
+  }
+
+  fclose(file);
+}
 
 // Returns index of confirmed routine
 std::size_t selected() { return confirmed_routine_index.load(); }
+
 // Validates that index is in the table and that the robot can safely move
 bool confirm(std::size_t index) {
   // Copy routine table in auton.cpp
@@ -52,7 +70,7 @@ bool confirm(std::size_t index) {
 
   // Save index
   confirmed_routine_index.store(index);
-  writeAutonIndex(selected());
+  writeAutonIndex(index);
   return true;
 }
 
