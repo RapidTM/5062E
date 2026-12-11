@@ -33,16 +33,16 @@ pros::Imu imu(10);
 
     // tracking wheels
     // horizontal tracking wheel encoder. Rotation sensor, port 11, not reversed
-    pros::Rotation horizontalEnc(-14);
+    pros::Rotation horiz_enc(-14);
     // vertical tracking wheel encoder. Rotation sensor, port 12, not reversed
-    pros::Rotation verticalEnc(15);
+    pros::Rotation vert_enc(15);
     // horizontal tracking wheel. 2.75" diameter, 5.75" offset, front of the robot
     // (positive)
-    lemlib::TrackingWheel horizontal(&horizontalEnc, 1.98,
+    lemlib::TrackingWheel horizontal(&horiz_enc, 1.98,
                                     .5);
     // vertical tracking wheel. 2.75" diameter, 2.5" offset, left of the robot
     // (negative)
-    lemlib::TrackingWheel vertical(&verticalEnc, 1.98, -.5);
+    lemlib::TrackingWheel vertical(&vert_enc, 1.98, -.5);
 
 // drivetrain settings
 lemlib::Drivetrain drivetrain(
@@ -57,7 +57,7 @@ lemlib::Drivetrain drivetrain(
     // lateral motion controller
     // Modify in pid_tuner.cpp
     lemlib::ControllerSettings
-        linearController(4.000,  // proportional gain (kP)
+        linear_pid(4.000,  // proportional gain (kP)
                         0.000,   // integral gain (kI)
                         6.000,   // derivative gain (kD)
                         3,   // anti windup
@@ -70,7 +70,7 @@ lemlib::Drivetrain drivetrain(
 
     // angular motion controller
     lemlib::ControllerSettings
-        angularController(1.200,   // proportional gain (kP)
+        angular_pid(1.200,   // proportional gain (kP)
                         0.400,  // integral gain (kI)
                         8.000,  // derivative gain (kD)
                         3,   // anti windup
@@ -106,7 +106,7 @@ lemlib::ExpoDriveCurve
     );
 
 // create the chassis
-lemlib::Chassis chassis(drivetrain, linear_pid, angluar_pid, sensors,
+lemlib::Chassis chassis(drivetrain, linear_pid, angular_pid, sensors,
                         &throttle_curve, &steer_curve);
 
 // Create and enable drivetrain initially

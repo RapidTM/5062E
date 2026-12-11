@@ -25,7 +25,7 @@ extern pros::Rotation lift_enc;
 extern lemlib::Chassis chassis;
 
 extern lemlib::ControllerSettings linear_pid;
-extern lemlib::ControllerSettings angluar_pid;
+extern lemlib::ControllerSettings angular_pid;
 
 bool notClearedToMove();
 int cdegToInches(const int cdeg);

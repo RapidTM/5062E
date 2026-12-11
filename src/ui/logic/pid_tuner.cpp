@@ -92,17 +92,17 @@ bool validPose(const lemlib::Pose &p) {
 }
 bool validProfile(const Profile& p, Controller c) {
   const auto& g = p.gains;
-  return p.defaultsKnown && c != Controller::Lift &&
+  return p.defaults_known && c != Controller::Lift &&
     std::isfinite(p.target) && p.target != 0 &&
     std::abs(p.target) <= (c == Controller::Angular ? 90.0 : 24.0) &&
-    p.timeoutMs >= 100 && p.timeoutMs <= 2000 &&
+    p.timeout_ms >= 100 && p.timeout_ms <= 2000 &&
     std::isfinite(g.kP) && std::isfinite(g.kI) && std::isfinite(g.kD) &&
     g.kP >= 0 && g.kI >= 0 && g.kD >= 0 &&
     g.kP <= 999.999 && g.kI <= 999.999 && g.kD <= 999.999 &&
-    std::isfinite(g.windupRange) && g.windupRange >= 0 &&
+    std::isfinite(g.windup_range) && g.windup_range >= 0 &&
     std::isfinite(g.slew) && g.slew >= 0 &&
-    std::isfinite(g.smallError) && g.smallError >= 0 && g.smallErrorTimeout >= 0 &&
-    std::isfinite(g.largeError) && g.largeError >= 0 && g.largeErrorTimeout >= 0;
+    std::isfinite(g.small_error) && g.small_error >= 0 && g.small_error_timeout >= 0 &&
+    std::isfinite(g.large_error) && g.large_error >= 0 && g.large_error_timeout >= 0;
 }
 std::size_t chartIndex(uint32_t elapsed, int timeout) {
   return static_cast<std::size_t>(uint64_t(elapsed) *
@@ -133,7 +133,7 @@ bool settled(std::optional<uint32_t> &since, double error, double tolerance,
 
 void init() {
   initial = {{{fromLemLib(robot::linear_pid), 24, 2000, true},
-              {fromLemLib(robot::angluar_pid), 90, 2000, true},
+              {fromLemLib(robot::angular_pid), 90, 2000, true},
               {{}, 0, 2000, false}}};
   working = stored = initial;
   selectionStatus();
