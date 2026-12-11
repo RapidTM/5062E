@@ -22,7 +22,7 @@ void refresh() {
   if (confirmed >= table.count)
     return; // End if confirmed index is invalid
 
-  const bool locked = robot::clearedToMove();
+  const bool locked = robot::notClearedToMove();
 
   // Edit ui for the preview and confirmation
   lv_label_set_text(objects.auton_description,
@@ -71,7 +71,7 @@ void init() {
 void tick() {
   if (!initialized)
     return;
-  const bool locked = robot::clearedToMove();
+  const bool locked = robot::notClearedToMove();
   if (locked == previous_attempt_locked)
     return;
   if (locked) {
@@ -87,7 +87,7 @@ extern "C" {
 void action_auton_routine_changed(lv_event_t *) {
   if (!initialized)
     return;
-  if (robot::clearedToMove()) {
+  if (robot::notClearedToMove()) {
     preview_routine = auton_selector::selected();
     lv_dropdown_set_selected(objects.auton_routine, preview_routine);
   } else {

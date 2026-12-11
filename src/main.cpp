@@ -1,8 +1,10 @@
 #include "main.h"
 #include "comp.hpp"
 #include "lemlib/api.hpp" // IWYU pragma: keep
+#include "ui/logic/auton_selector.hpp"
 #include "ui/logic/pid_tuner.hpp"
 #include "ui/ui.hpp"
+#include <atomic>
 
 /**
  * Initializes PROS and LemLib objects. This occurs as soon as the program is
@@ -20,6 +22,8 @@ void initialize() {
   // Declared in 'init.cpp'
   robot::init();
   robot::lift_enc.reset_position();
+  auton_selector::initAutonIndex();
+  
   // Declared in 'generated/ui.cpp'
   ui::init();
 }

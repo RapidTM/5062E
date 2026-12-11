@@ -1,5 +1,6 @@
 #include "comp.hpp"
 #include "lemlib/api.hpp" // IWYU pragma: keep
+#include "lemlib/chassis/trackingWheel.hpp"
 
 namespace robot {
 // controller
@@ -23,6 +24,9 @@ pros::adi::DigitalOut claw({8, 'A'},
 
 // extra encoder on lift - port 4
 pros::Rotation lift_enc(-4);
+
+const int conv_factor = 3.75/36000*2;
+int cdegToInches(const int cdeg) { return cdeg * conv_factor; }
 
 // Inertial Sensor on port 1
 pros::Imu imu(10);
@@ -108,14 +112,5 @@ lemlib::Chassis chassis(drivetrain, linear_pid, angluar_pid, sensors,
 // Create and enable drivetrain initially
 void init() {
   chassis.calibrate(); // Set zero
-}
-
-// Checks if the robot is safe to move automatically.
-// Allow motion only when robot is disabled and not in an active field or auton
-// mode.
-bool clearedToMove() {
-  return !pros::competition::is_disabled() &&
-         (pros::competition::is_connected() ||
-          pros::competition::is_autonomous());
 }
 } // namespace robot
