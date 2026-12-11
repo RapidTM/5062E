@@ -8,10 +8,10 @@
 // Checks if the robot is safe to move automatically.
 // Allow motion only when robot is disabled and not in an active field or auton
 // mode.
-bool robot::clearedToMove() {
-  return pros::competition::is_disabled() &&
-         !(pros::competition::is_connected() ||
-           pros::competition::is_autonomous());
+bool robot::notClearedToMove() {
+  return !pros::competition::is_disabled() &&
+         (pros::competition::is_connected() ||
+          pros::competition::is_autonomous());
 }
 namespace auton_selector {
 namespace {
@@ -47,7 +47,7 @@ bool confirm(std::size_t index) {
   const auto table = routines();
 
   // Validate index
-  if (index >= table.count || !robot::clearedToMove())
+  if (index >= table.count || robot::notClearedToMove())
     return false;
 
   // Save index

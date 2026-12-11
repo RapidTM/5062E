@@ -6,9 +6,9 @@
 // from this table; no EEZ changes are needed to add entries.
 auton_selector::RoutineTable auton_selector::routines() {
   static constexpr Routine available[] = {
+      {"No auton", "Do nothing during autonomous.", nullptr},
       {"Alliance goal (5 pt)", "Score the preload in the alliance goal.",
        &autons::allianceGoal},
-      {"No auton", "Do nothing during autonomous.", nullptr},
   };
   return {available, sizeof(available) / sizeof(available[0])};
 }
