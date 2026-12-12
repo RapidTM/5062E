@@ -8,6 +8,8 @@ auton_selector::RoutineTable auton_selector::routines() {
   static constexpr Routine available[] = {
         {"Alliance goal (5 pt)", "Score the preload in the alliance goal.",
        &autons::allianceGoal},
+       {"Skills (23 pt)", "Score the preload in the alliance goal, then grab and score the matchload.",
+       &autons::skills},
       {"No auton", "Do nothing during autonomous.", nullptr},
   };
   return {available, sizeof(available) / sizeof(available[0])};
