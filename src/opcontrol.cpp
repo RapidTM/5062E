@@ -11,6 +11,13 @@ void robot::opcontrol() {
   // controller
   // loop to continuously update motors
   while (true) {
+
+        // Don't allow opcontrol during PID testing
+    if (pid_tuner::serviceMotion()) {
+      pros::delay(10);
+      continue;
+    }
+
     // get joystick positions
     int left_y = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
     int right_x = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
