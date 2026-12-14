@@ -15,7 +15,7 @@ void autons::skills() {
 
   // claw starts closed
   bool claw_state = false;
-  const int max_speed = 100;
+  const int max_speed = 127;
 
   // reset the pose of the robot to the known starting position
   chassis.setPose(-60.6, -50, 270);
@@ -56,6 +56,7 @@ void autons::skills() {
   chassis.moveToPoint(-48, -57, 1000, {.forwards = false, .maxSpeed = max_speed});
 
   pros::delay(250);
+  
   // Move down: lower the lift to the base position
   lift_pos = lift_enc.get_position();
   while (lift_pos > robot::inchesToCdeg(2)) {
@@ -127,8 +128,8 @@ void autons::skills() {
 
   // turn towards, then drive to -62.5, -57 forwards with speed limit 70
   // (drive into matchloader)
-  chassis.turnToPoint(-61.5, -57, 1000, {.maxSpeed = max_speed});
-  chassis.moveToPoint(-61.5, -57, 1000, {.maxSpeed = max_speed});
+  chassis.turnToPoint(-61, -57, 1000, {.maxSpeed = max_speed});
+  chassis.moveToPoint(-61, -57, 1000, {.maxSpeed = max_speed});
 
   // wait for the chassis to finish moving before picking up the matchload
   chassis.waitUntilDone();

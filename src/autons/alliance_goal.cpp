@@ -25,7 +25,7 @@ void autons::allianceGoal() {
 
   // turn towards, then drive to -40, -50 backwards with speed limit 70
   // (push ground pins out of the way)
-  chassis.turnToPoint(-40, -50, 1000, {.forwards = false, .maxSpeed = max_speed});
+  chassis.turnToPoint(-40, -50, 500, {.forwards = false, .maxSpeed = max_speed});
   chassis.moveToPoint(-40, -50, 1000, {.forwards = false, .maxSpeed = max_speed});
 
   // turn towards, then drive to -47, -30.5 forwards with speed limit 70
@@ -56,7 +56,7 @@ void autons::allianceGoal() {
   chassis.turnToPoint(-48, -57, 1000, {.forwards = false, .maxSpeed = max_speed});
   chassis.moveToPoint(-48, -57, 1000, {.forwards = false, .maxSpeed = max_speed});
 
-  pros::delay(100);
+  pros::delay(250);
 
   // Move down: lower the lift to the base position
   lift_pos = lift_enc.get_position();
@@ -69,8 +69,8 @@ void autons::allianceGoal() {
 
   // turn towards, then drive to -62.5, -57 forwards with speed limit 70
   // (drive into matchloader)
-  chassis.turnToPoint(-62, -57, 1000, {.maxSpeed = max_speed});
-  chassis.moveToPoint(-62, -57, 1500, {.maxSpeed = max_speed});
+  chassis.turnToPoint(-61.5, -57, 1000, {.maxSpeed = max_speed});
+  chassis.moveToPoint(-61.5, -57, 1000, {.maxSpeed = max_speed});
 
   // wait for the chassis to finish moving before picking up the matchload
   chassis.waitUntilDone();
@@ -118,7 +118,7 @@ void autons::allianceGoal() {
 
   // Move down: lower the lift back to its starting position (action will be
   // done while moving)
-  pros::delay(100);
+  pros::delay(250);
   lift_pos = lift_enc.get_position();
   while (lift_pos > robot::inchesToCdeg(2)) {
     lift.move(lift_pos > robot::inchesToCdeg(2.5) ? -100 : -25);
@@ -129,8 +129,8 @@ void autons::allianceGoal() {
 
   // turn towards, then drive to -62.5, -57 forwards with speed limit 70
   // (drive into matchloader)
-  chassis.turnToPoint(-62, -57, 1000, {.maxSpeed = max_speed});
-  chassis.moveToPoint(-62, -57, 1500, {.maxSpeed = max_speed});
+  chassis.turnToPoint(-61, -57, 1000, {.maxSpeed = max_speed});
+  chassis.moveToPoint(-61, -57, 1000, {.maxSpeed = max_speed});
 
   // wait for the chassis to finish moving before picking up the matchload
   chassis.waitUntilDone();
@@ -150,7 +150,7 @@ void autons::allianceGoal() {
   // turn towards, then drive to -47, -30.5 forwards with speed limit 70
   // (drive to alliance goal)
   chassis.turnToPoint(-48, -30.5, 1000, {.maxSpeed = max_speed});
-  chassis.moveToPoint(-48, -30.5, 1500, {.maxSpeed = max_speed});
+  chassis.moveToPoint(-48, -30.5, 1000, {.maxSpeed = max_speed});
 
   // Move up: generic lift function - two pinnacles up
   while (lift_pos < robot::inchesToCdeg(18)) {
