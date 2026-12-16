@@ -42,8 +42,8 @@ void initAutonIndex() {
   // Open file
   FILE *file = fopen("/usd/confirmed_auton.txt", "r");
 
-  // If file doesn't exist, make it
   if (file == nullptr) {
+    // If file doesn't exist, make it
     FILE *file = fopen("/usd/confirmed_auton.txt", "w");
     fprintf(file, "%zu", confirmed_routine_index.load());
   } else {
@@ -70,7 +70,7 @@ bool confirm(std::size_t index) {
 
   // Save index
   confirmed_routine_index.store(index);
-  //writeAutonIndex(index);
+  writeAutonIndex(index);
   return true;
 }
 
