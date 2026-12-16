@@ -58,7 +58,7 @@ lemlib::ControllerSettings
                6.000, // derivative gain (kD)
                3,     // anti windup
                .2,    // small error range, in inches
-               300,   // small error range timeout, in milliseconds
+               100,   // small error range timeout, in milliseconds
                .5,    // large error range, in inches
                600,   // large error range timeout, in milliseconds
                0     // maximum acceleration (slew)
@@ -105,8 +105,11 @@ lemlib::ExpoDriveCurve
 lemlib::Chassis chassis(drivetrain, linear_pid, angular_pid, sensors,
                         &throttle_curve, &steer_curve);
 
+bool claw_state = false;
+
 // Create and enable drivetrain initially
 void init() {
   chassis.calibrate(); // Set zero
+  robot::claw_state = false;
 }
 } // namespace robot

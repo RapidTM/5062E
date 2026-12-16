@@ -14,7 +14,6 @@ void autons::skills() {
   lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
   // claw starts closed
-  bool claw_state = false;
   const int max_speed = 127;
 
   // reset the pose of the robot to the known starting position

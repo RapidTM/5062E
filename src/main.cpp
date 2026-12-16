@@ -19,7 +19,7 @@
  */
 
 void initialize() {
-  // Declared in 'init.cpp'
+  // Declared in 'init.cpp'  }
   robot::init();
   robot::lift_enc.reset_position();
   auton_selector::initAutonIndex();

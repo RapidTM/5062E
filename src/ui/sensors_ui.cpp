@@ -1,5 +1,5 @@
-#include "comp.hpp"
 #include "autons.hpp"
+#include "comp.hpp"
 #include "generated/ui.h"
 #include "lemlib/chassis/chassis.hpp"
 #include "lemlib/pose.hpp"
@@ -19,17 +19,22 @@ bool initialized =
 void refresh() {
   if (!initialized)
     return; // End if before initialization or table is empty
-  const double lift_pos = std::round(autons::cdegToInches(robot::lift_enc.get_position()) * 10000) / 10000;
-  const float field_pos_x = robot::chassis.getPose().x;
-  const float field_pos_y = robot::chassis.getPose().y;
-  const float field_pos_theta = robot::chassis.getPose().theta;
+  const double lift_pos =
+      std::round(autons::cdegToInches(robot::lift_enc.get_position()) * 10000) /
+      10000;
+  const float field_pos_x =
+      std::round(robot::chassis.getPose().x * 1000) / 1000;
+  const float field_pos_y =
+      std::round(robot::chassis.getPose().y * 1000) / 1000;
+  const float field_pos_theta =
+      std::round(robot::chassis.getPose().theta * 100) / 100;
   // Edit ui
 
   const std::string sensor_data_str = std::format(
       "Lift Position: {}\nField Location:\n   X: {}\n   Y: {}\n   Theta: {}\n",
       lift_pos, field_pos_x, field_pos_y, field_pos_theta);
 
-const char *sensor_data = sensor_data_str.c_str();
+  const char *sensor_data = sensor_data_str.c_str();
   lv_label_set_text(objects.sensors, sensor_data);
 }
 } // namespace
@@ -43,4 +48,11 @@ void init() {
   refresh();
 }
 
+void tick() {
+  if (!initialized)
+    return;
+
+  refresh();
 }
+
+} // namespace sensors_ui

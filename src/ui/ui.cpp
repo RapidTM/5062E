@@ -14,6 +14,7 @@ static void tick(lv_timer_t *) {
   ui_tick();
   pid_ui::tick();
   auton_ui::tick();
+  sensors_ui::tick();
 }
 void init() {
   ui_init();

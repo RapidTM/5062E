@@ -7,8 +7,6 @@ void robot::opcontrol() {
   // set assembly motors to lock position when not moving
   lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
-  bool claw_state = false;
-
   // controller
   // loop to continuously update motors
   while (true) {
