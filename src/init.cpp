@@ -34,7 +34,7 @@ pros::Imu imu(10);
 
 // tracking wheels
 // horizontal tracking wheel encoder. Rotation sensor, port 11, not reversed
-pros::Rotation horiz_enc(-14);
+pros::Rotation horiz_enc(14);
 // vertical tracking wheel encoder. Rotation sensor, port 12, not reversed
 pros::Rotation vert_enc(15);
 // horizontal tracking wheel. 2.75" diameter, 5.75" offset, front of the robot
@@ -65,7 +65,7 @@ lemlib::ControllerSettings
                300,   // small error range timeout, in milliseconds
                .5,    // large error range, in inches
                600,   // large error range timeout, in milliseconds
-               20     // maximum acceleration (slew)
+               0     // maximum acceleration (slew)
     );
 
 // angular motion controller

@@ -7,4 +7,5 @@ void redRight();
 void blueLeft();
 void blueRight();
 void skills();
+void motionTest();
 } // namespace autons
