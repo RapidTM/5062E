@@ -21,6 +21,8 @@ extern void action_pid_reset(lv_event_t * e);
 extern void action_pid_save(lv_event_t * e);
 extern void action_auton_routine_changed(lv_event_t * e);
 extern void action_auton_confirm(lv_event_t * e);
+extern void action_auton_color_changed(lv_event_t * e);
+extern void action_auton_side_changed(lv_event_t * e);
 
 #ifdef __cplusplus
 }

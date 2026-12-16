@@ -105,4 +105,8 @@ void action_auton_confirm(lv_event_t *) {
   }
   refresh();
 }
+
+void action_auton_color_changed(lv_event_t *) {}
+
+void action_auton_side_changed(lv_event_t *) {}
 }

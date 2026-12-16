@@ -34,8 +34,8 @@ void autons::skills() {
 
   // Move up: generic lift function - just above alliance goal
   int lift_pos = lift_enc.get_position();
-  while (lift_pos < robot::inchesToCdeg(5.5)) {
-    lift.move(lift_pos < robot::inchesToCdeg(4.5) ? 100 : 25);
+  while (lift_pos < autons::inchesToCdeg(5.5)) {
+    lift.move(lift_pos < autons::inchesToCdeg(4.5) ? 100 : 25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }
@@ -59,8 +59,8 @@ void autons::skills() {
   
   // Move down: lower the lift to the base position
   lift_pos = lift_enc.get_position();
-  while (lift_pos > robot::inchesToCdeg(2)) {
-    lift.move(lift_pos > robot::inchesToCdeg(2.5) ? -100 : -25);
+  while (lift_pos > autons::inchesToCdeg(2)) {
+    lift.move(lift_pos > autons::inchesToCdeg(2.5) ? -100 : -25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }
@@ -93,8 +93,8 @@ void autons::skills() {
 
   // Move up: generic lift function - one pinnacle up
   lift_pos = lift_enc.get_position();
-  while (lift_pos < robot::inchesToCdeg(10)) {
-    lift.move(lift_pos < robot::inchesToCdeg(9) ? 100 : 25);
+  while (lift_pos < autons::inchesToCdeg(10)) {
+    lift.move(lift_pos < autons::inchesToCdeg(9) ? 100 : 25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }
@@ -119,8 +119,8 @@ void autons::skills() {
   // done while moving)
   pros::delay(250);
   lift_pos = lift_enc.get_position();
-  while (lift_pos > robot::inchesToCdeg(2)) {
-    lift.move(lift_pos > robot::inchesToCdeg(2.5) ? -100 : -25);
+  while (lift_pos > autons::inchesToCdeg(2)) {
+    lift.move(lift_pos > autons::inchesToCdeg(2.5) ? -100 : -25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }
@@ -152,8 +152,8 @@ void autons::skills() {
   chassis.moveToPoint(-48, -30.5, 1000, {.maxSpeed = max_speed});
 
   // Move up: generic lift function - two pinnacles up
-  while (lift_pos < robot::inchesToCdeg(18)) {
-    lift.move(lift_pos < robot::inchesToCdeg(17) ? 100 : 25);
+  while (lift_pos < autons::inchesToCdeg(18)) {
+    lift.move(lift_pos < autons::inchesToCdeg(17) ? 100 : 25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }
@@ -178,8 +178,8 @@ void autons::skills() {
   // done while moving)
   pros::delay(250);
   lift_pos = lift_enc.get_position();
-  while (lift_pos > robot::inchesToCdeg(2)) {
-    lift.move(lift_pos > robot::inchesToCdeg(2.5) ? -100 : -25);
+  while (lift_pos > autons::inchesToCdeg(2)) {
+    lift.move(lift_pos > autons::inchesToCdeg(2.5) ? -100 : -25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }
@@ -211,8 +211,8 @@ void autons::skills() {
   chassis.moveToPoint(-48, -30.5, 1000, {.maxSpeed = max_speed});
 
   // Move up: generic lift function - two pinnacles up
-  while (lift_pos < robot::inchesToCdeg(26)) {
-    lift.move(lift_pos < robot::inchesToCdeg(25) ? 100 : 25);
+  while (lift_pos < autons::inchesToCdeg(26)) {
+    lift.move(lift_pos < autons::inchesToCdeg(25) ? 100 : 25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }
@@ -229,11 +229,11 @@ void autons::skills() {
   chassis.moveToPoint(-48, -32, 1000, {.forwards = false, .maxSpeed = max_speed});
 
     lift_pos = lift_enc.get_position();
-  while (lift_pos > robot::inchesToCdeg(5.75)) {
-    lift.move(lift_pos > robot::inchesToCdeg(6.5) ? -100 : -25);
-    pros::delay(40);
-    lift_pos = lift_enc.get_position();
-  }
+    while (lift_pos > autons::inchesToCdeg(5.75)) {
+      lift.move(lift_pos > autons::inchesToCdeg(6.5) ? -100 : -25);
+      pros::delay(40);
+      lift_pos = lift_enc.get_position();
+    }
   lift.move(0);
 
   chassis.turnToPoint(-48, -30.5, 500, {.maxSpeed = max_speed});
@@ -242,8 +242,8 @@ void autons::skills() {
   claw.set_value(!claw_state);
   claw_state = !claw_state;
 
-    while (lift_pos < robot::inchesToCdeg(15)) {
-    lift.move(lift_pos < robot::inchesToCdeg(14) ? 100 : 25);
+  while (lift_pos < autons::inchesToCdeg(15)) {
+    lift.move(lift_pos < autons::inchesToCdeg(14) ? 100 : 25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }

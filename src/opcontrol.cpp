@@ -1,6 +1,7 @@
 #include "comp.hpp"
 #include "lemlib/api.hpp" // IWYU pragma: keep
 #include "pros/misc.h"
+#include "autons.hpp"
 
 void robot::opcontrol() {
   // set assembly motors to lock position when not moving
@@ -30,29 +31,20 @@ void robot::opcontrol() {
     // stop (lock)
     double lift_pos = lift_enc.get_position();
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1) &&
-        lift_pos < robot::inchesToCdeg(36)) {
+        lift_pos < autons::inchesToCdeg(36)) {
       lift.move(127);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2) &&
-               lift_pos > robot::inchesToCdeg(2.5)) {
+               lift_pos > autons::inchesToCdeg(2.5)) {
       lift.move(-127);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_LEFT) &&
-               lift_pos < robot::inchesToCdeg(36)) {
+               lift_pos < autons::inchesToCdeg(36)) {
       lift.move(60);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT) &&
-               lift_pos > robot::inchesToCdeg(2.5)) {
+               lift_pos > autons::inchesToCdeg(2.5)) {
       lift.move(-60);
     } else {
       lift.move_velocity(0);
     }
-
-      /*if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-        lift_pos = lift_enc.get_position(); 
-        while (lift_pos > robot::inchesToCdeg(2)) {
-          lift.move(lift_pos > robot::inchesToCdeg(2.5) ? -90 : -25);
-          pros::delay(40);
-          lift_pos = lift_enc.get_position();
-        }
-      }*/
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
       claw.set_value(!claw_state);

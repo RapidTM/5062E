@@ -21,37 +21,41 @@ typedef struct _objects_t {
     lv_obj_t *obj1;
     lv_obj_t *auton_title;
     lv_obj_t *auton_routine;
-    lv_obj_t *auton_routine_list;
+    lv_obj_t *obj2;
     lv_obj_t *auton_description;
     lv_obj_t *auton_selected_caption;
     lv_obj_t *auton_selected;
     lv_obj_t *auton_status;
+    lv_obj_t *auton_color_change_button;
+    lv_obj_t *auton_confirm_caption_1;
+    lv_obj_t *auton_side_change_button;
+    lv_obj_t *auton_confirm_caption_2;
     lv_obj_t *auton_confirm_button;
     lv_obj_t *auton_confirm_caption;
     lv_obj_t *pid_controller;
-    lv_obj_t *obj2;
     lv_obj_t *obj3;
     lv_obj_t *obj4;
     lv_obj_t *obj5;
-    lv_obj_t *pid_kp_value;
     lv_obj_t *obj6;
+    lv_obj_t *pid_kp_value;
     lv_obj_t *obj7;
     lv_obj_t *obj8;
     lv_obj_t *obj9;
-    lv_obj_t *pid_ki_value;
     lv_obj_t *obj10;
+    lv_obj_t *pid_ki_value;
     lv_obj_t *obj11;
     lv_obj_t *obj12;
     lv_obj_t *obj13;
-    lv_obj_t *pid_kd_value;
     lv_obj_t *obj14;
+    lv_obj_t *pid_kd_value;
     lv_obj_t *obj15;
+    lv_obj_t *obj16;
     lv_obj_t *pid_step_button;
     lv_obj_t *pid_step_value;
     lv_obj_t *pid_advanced_button;
     lv_obj_t *pid_target_caption;
     lv_obj_t *pid_target_value;
-    lv_obj_t *obj16;
+    lv_obj_t *obj17;
     lv_obj_t *pid_timeout_value;
     lv_obj_t *pid_chart;
     lv_obj_t *pid_chart_y_caption;
@@ -68,6 +72,7 @@ typedef struct _objects_t {
     lv_obj_t *pid_stop_button;
     lv_obj_t *pid_reset_button;
     lv_obj_t *pid_save_button;
+    lv_obj_t *sensors;
 } objects_t;
 
 extern objects_t objects;
@@ -103,9 +108,12 @@ enum Colors {
     COLOR_ID_SUCCESS,
     COLOR_ID_ERROR,
     COLOR_ID_BLUELIGHT,
+    COLOR_ID_SECDARK,
+    COLOR_ID_SEC,
+    COLOR_ID_SECLIGHT,
 };
 void change_color_theme(uint32_t themeIndex);
-extern uint32_t theme_colors[2][10];
+extern uint32_t theme_colors[2][13];
 extern uint32_t active_theme_index;
 
 #ifdef __cplusplus

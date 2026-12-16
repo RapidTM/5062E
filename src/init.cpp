@@ -25,10 +25,6 @@ pros::adi::DigitalOut claw({8, 'A'},
 // extra encoder on lift - port 4
 pros::Rotation lift_enc(-4);
 
-const double conv_factor = 3.75 / 36000 * 3;
-double cdegToInches(const double cdeg) { return cdeg * conv_factor + 2; }
-double inchesToCdeg(const double inches) { return (inches - 2) / conv_factor; }
-
 // Inertial Sensor on port 1
 pros::Imu imu(10);
 

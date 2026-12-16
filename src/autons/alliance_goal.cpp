@@ -35,8 +35,8 @@ void autons::allianceGoal() {
 
   // Move up: generic lift function - just above alliance goal
   int lift_pos = lift_enc.get_position();
-  while (lift_pos < robot::inchesToCdeg(5.5)) {
-    lift.move(lift_pos < robot::inchesToCdeg(4.5) ? 100 : 25);
+  while (lift_pos < autons::inchesToCdeg(5.5)) {
+    lift.move(lift_pos < autons::inchesToCdeg(4.5) ? 100 : 25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }
@@ -60,8 +60,8 @@ void autons::allianceGoal() {
 
   // Move down: lower the lift to the base position
   lift_pos = lift_enc.get_position();
-  while (lift_pos > robot::inchesToCdeg(2)) {
-    lift.move(lift_pos > robot::inchesToCdeg(2.5) ? -100 : -25);
+  while (lift_pos > autons::inchesToCdeg(2)) {
+    lift.move(lift_pos > autons::inchesToCdeg(2.5) ? -100 : -25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }
@@ -94,8 +94,8 @@ void autons::allianceGoal() {
 
   // Move up: generic lift function - one pinnacle up
   lift_pos = lift_enc.get_position();
-  while (lift_pos < robot::inchesToCdeg(10)) {
-    lift.move(lift_pos < robot::inchesToCdeg(9) ? 100 : 25);
+  while (lift_pos < autons::inchesToCdeg(10)) {
+    lift.move(lift_pos < autons::inchesToCdeg(9) ? 100 : 25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }
@@ -120,8 +120,8 @@ void autons::allianceGoal() {
   // done while moving)
   pros::delay(250);
   lift_pos = lift_enc.get_position();
-  while (lift_pos > robot::inchesToCdeg(2)) {
-    lift.move(lift_pos > robot::inchesToCdeg(2.5) ? -100 : -25);
+  while (lift_pos > autons::inchesToCdeg(2)) {
+    lift.move(lift_pos > autons::inchesToCdeg(2.5) ? -100 : -25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }
@@ -153,8 +153,8 @@ void autons::allianceGoal() {
   chassis.moveToPoint(-48, -30.5, 1000, {.maxSpeed = max_speed});
 
   // Move up: generic lift function - two pinnacles up
-  while (lift_pos < robot::inchesToCdeg(18)) {
-    lift.move(lift_pos < robot::inchesToCdeg(17) ? 100 : 25);
+  while (lift_pos < autons::inchesToCdeg(18)) {
+    lift.move(lift_pos < autons::inchesToCdeg(17) ? 100 : 25);
     pros::delay(40);
     lift_pos = lift_enc.get_position();
   }
