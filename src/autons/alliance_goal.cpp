@@ -27,7 +27,7 @@ void autons::allianceGoal() {
 
   // turn towards, then drive to -47, -30.5 forwards with speed limit 70
   // (drive to alliance goal)
-  autons::turnToMoveTo(-48, -29, 1000, 2000, max_speed);
+  autons::turnToMoveTo(-48, -30, 1000, 1000, max_speed);
 
   // Move up: generic lift function - just above alliance goal
   autons::liftMoveTo(5.5);
@@ -44,18 +44,16 @@ void autons::allianceGoal() {
   // turn towards, then drive to -47, -57 backwards with speed limit 70
   // (drive right in front of matchloader)
   autons::turnToMoveTo(-48, -58.5, 1000, 1500, max_speed, false);
-  pros::delay(250);
 
   // Move down: lower the lift to the base position
   autons::liftMoveTo(2);
 
   // turn towards, then drive to -62.5, -57 forwards with speed limit 70
   // (drive into matchloader)
-  autons::turnToMoveTo(-63.5, -58.5, 1000, 1500, max_speed);
+  autons::turnToMoveTo(-63, -58.5, 1000, 1000, max_speed);
 
   // wait for the chassis to finish moving before picking up the matchload
   chassis.waitUntilDone();
-  pros::delay(100);
 
   // grab the matchload
   claw.set_value(!claw_state);
@@ -69,7 +67,7 @@ void autons::allianceGoal() {
 
   // turn towards, then drive to -47, -30.5 forwards with speed limit 70
   // (drive to alliance goal)
-  autons::turnToMoveTo(-48, -30, 1000, 1500, max_speed);
+  autons::turnToMoveTo(-48, -30, 1000, 1000, max_speed);
 
   // Move up: generic lift function - one pinnacle up
   autons::liftMoveTo(10);
@@ -94,11 +92,10 @@ void autons::allianceGoal() {
 
   // turn towards, then drive to -62.5, -57 forwards with speed limit 70
   // (drive into matchloader)
-  autons::turnToMoveTo(-63.5, -58.5, 1000, 1500, max_speed);
+  autons::turnToMoveTo(-63, -58.5, 1000, 1000, max_speed);
 
   // wait for the chassis to finish moving before picking up the matchload
   chassis.waitUntilDone();
-  pros::delay(100);
 
   // grab the matchload
   claw.set_value(!claw_state);
@@ -112,7 +109,7 @@ void autons::allianceGoal() {
 
   // turn towards, then drive to -47, -30.5 forwards with speed limit 70
   // (drive to alliance goal)
-  autons::turnToMoveTo(-48, -30, 1000, 1500, max_speed);
+  autons::turnToMoveTo(-48, -30, 1000, 1000, max_speed);
 
   // Move up: generic lift function - two pinnacles up
   autons::liftMoveTo(18);
