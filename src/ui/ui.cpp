@@ -7,6 +7,7 @@
 #include "_lvgl_compat.h"
 #include "main.h"
 #include "ui/auton_ui.hpp"
+#include "ui/home_ui.hpp"
 #include "ui/logic/pid_tuner.hpp"
 #include "ui/pid_ui.hpp"
 #include "ui/sensors_ui.hpp"
@@ -20,6 +21,7 @@ static void tick(lv_timer_t *) {
 }
 void init() {
   ui_init();
+  home_ui::init();
   pid_tuner::init();
   pid_ui::init();
   auton_ui::init();

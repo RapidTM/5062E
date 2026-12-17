@@ -2,6 +2,7 @@
 #include "generated/actions.h"
 #include "generated/screens.h"
 #include "ui/auton_ui.hpp"
+#include "ui/home_ui.hpp"
 #include "ui/logic/auton_selector.hpp"
 #include <string>
 
