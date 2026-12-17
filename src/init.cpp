@@ -53,28 +53,28 @@ lemlib::Drivetrain drivetrain(
 // lateral motion controller
 // Modify in pid_tuner.cpp
 lemlib::ControllerSettings
-    linear_pid(4.000, // proportional gain (kP)
+    linear_pid(10.000, // proportional gain (kP)
                0.000, // integral gain (kI)
-               6.000, // derivative gain (kD)
+               25.000, // derivative gain (kD)
                3,     // anti windup
-               .2,    // small error range, in inches
+               .5,    // small error range, in inches
                100,   // small error range timeout, in milliseconds
-               .5,    // large error range, in inches
-               600,   // large error range timeout, in milliseconds
+               1.5,    // large error range, in inches
+               300,   // large error range timeout, in milliseconds
                0     // maximum acceleration (slew)
     );
 
 // angular motion controller
 lemlib::ControllerSettings
-    angular_pid(1.200, // proportional gain (kP)
-                0.400, // integral gain (kI)
-                8.000, // derivative gain (kD)
+    angular_pid(2.500, // proportional gain (kP)
+                0.000, // integral gain (kI)
+                15.000, // derivative gain (kD)
                 3,     // anti windup
-                .5,    // small error range, in degrees
-                200,   // small error range timeout, in milliseconds
+                1,    // small error range, in degrees
+                100,   // small error range timeout, in milliseconds
                 3,     // large error range, in degrees
-                500,   // large error range timeout, in milliseconds
-                5      // maximum acceleration (slew)
+                300,   // large error range timeout, in milliseconds
+                0      // maximum acceleration (slew)
     );
 
 // sensors for odometry
