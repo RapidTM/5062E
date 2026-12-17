@@ -1,6 +1,7 @@
 #include "comp.hpp"
 #include "lemlib/api.hpp" // IWYU pragma: keep
 #include "lemlib/chassis/trackingWheel.hpp"
+#include "pros/motors.h"
 
 namespace robot {
 // controller
@@ -53,28 +54,28 @@ lemlib::Drivetrain drivetrain(
 // lateral motion controller
 // Modify in pid_tuner.cpp
 lemlib::ControllerSettings
-    linear_pid(10.000, // proportional gain (kP)
-               0.000, // integral gain (kI)
-               25.000, // derivative gain (kD)
-               3,     // anti windup
-               .5,    // small error range, in inches
-               100,   // small error range timeout, in milliseconds
+    linear_pid(8.050,  // proportional gain (kP)
+               0.120,  // integral gain (kI)
+               45.000, // derivative gain (kD)
+               3,      // anti windup
+               .5,     // small error range, in inches
+               100,    // small error range timeout, in milliseconds
                1.5,    // large error range, in inches
-               300,   // large error range timeout, in milliseconds
-               0     // maximum acceleration (slew)
+               300,    // large error range timeout, in milliseconds
+               0       // maximum acceleration (slew)
     );
 
 // angular motion controller
 lemlib::ControllerSettings
-    angular_pid(2.500, // proportional gain (kP)
-                0.000, // integral gain (kI)
+    angular_pid(2.100,  // proportional gain (kP)
+                0.180,  // integral gain (kI)
                 15.000, // derivative gain (kD)
-                3,     // anti windup
-                1,    // small error range, in degrees
-                100,   // small error range timeout, in milliseconds
-                3,     // large error range, in degrees
-                300,   // large error range timeout, in milliseconds
-                0      // maximum acceleration (slew)
+                3,      // anti windup
+                1,      // small error range, in degrees
+                100,    // small error range timeout, in milliseconds
+                3,      // large error range, in degrees
+                300,    // large error range timeout, in milliseconds
+                0       // maximum acceleration (slew)
     );
 
 // sensors for odometry
@@ -110,6 +111,7 @@ bool claw_state = false;
 // Create and enable drivetrain initially
 void init() {
   chassis.calibrate(); // Set zero
+  chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
   robot::claw_state = false;
 }
 } // namespace robot
