@@ -60,6 +60,8 @@ void init() {
       options += '\n';
     options += table.data[i].name;
   }
+  lv_obj_set_style_color_filter_opa(objects.auton_confirm_button, LV_OPA_0,
+                                    LV_STATE_DISABLED);
   lv_dropdown_set_options(objects.auton_routine,
                           options.c_str()); // LVGL copies options.
   preview_routine = auton_selector::selected();
@@ -80,6 +82,19 @@ void tick() {
     lv_dropdown_set_selected(objects.auton_routine, preview_routine);
   }
   refresh();
+}
+
+void updateTabviewTheme() {
+  lv_obj_t *bar = lv_tabview_get_tab_bar(objects.tabview);
+
+  const lv_color_t accent =
+      lv_color_hex(theme_colors[active_theme_index][COLOR_ID_PRIM]);
+
+  for (uint32_t i = 0; i < lv_obj_get_child_count(bar); i++) {
+    lv_obj_t *btn = lv_obj_get_child(bar, i);
+
+    lv_obj_set_style_bg_color(btn, accent, LV_STATE_CHECKED);
+  }
 }
 } // namespace auton_ui
 
@@ -106,7 +121,13 @@ void action_auton_confirm(lv_event_t *) {
   refresh();
 }
 
-void action_auton_color_changed(lv_event_t *) {}
+void action_auton_color_changed(lv_event_t *e) {
+  change_color_theme(active_theme_index == THEME_ID_RED ? THEME_ID_BLUE
+                                                        : THEME_ID_RED);
+
+  auton_ui::updateTabviewTheme();
+  lv_obj_report_style_change(nullptr);
+}
 
 void action_auton_side_changed(lv_event_t *) {}
 }

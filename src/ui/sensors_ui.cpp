@@ -5,7 +5,7 @@
 #include "lemlib/pose.hpp"
 #include "liblvgl/lvgl.h"
 #include "liblvgl/misc/lv_area.h"
-#include "lvgl_compat.h"
+#include "_lvgl_compat.h"
 #include "main.h"
 #include "ui/auton_ui.hpp"
 #include "ui/logic/pid_tuner.hpp"

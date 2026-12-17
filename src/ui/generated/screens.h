@@ -1,7 +1,7 @@
 #ifndef EEZ_LVGL_UI_SCREENS_H
 #define EEZ_LVGL_UI_SCREENS_H
 
-#include <ui/lvgl_compat.h>
+#include <ui/_lvgl_compat.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -17,45 +17,48 @@ enum ScreensEnum {
 
 typedef struct _objects_t {
     lv_obj_t *main;
+    lv_obj_t *tabview;
+    lv_obj_t *tabview_bar;
+    lv_obj_t *home_toggle_claw_button;
+    lv_obj_t *auton_toggle_claw_caption;
     lv_obj_t *obj0;
-    lv_obj_t *obj1;
     lv_obj_t *auton_title;
     lv_obj_t *auton_routine;
-    lv_obj_t *obj2;
+    lv_obj_t *obj1;
     lv_obj_t *auton_description;
     lv_obj_t *auton_selected_caption;
     lv_obj_t *auton_selected;
     lv_obj_t *auton_status;
     lv_obj_t *auton_color_change_button;
-    lv_obj_t *auton_confirm_caption_1;
+    lv_obj_t *auton_color_change_caption;
     lv_obj_t *auton_side_change_button;
-    lv_obj_t *auton_confirm_caption_2;
+    lv_obj_t *auton_side_change_caption;
     lv_obj_t *auton_confirm_button;
     lv_obj_t *auton_confirm_caption;
     lv_obj_t *pid_controller;
+    lv_obj_t *obj2;
     lv_obj_t *obj3;
     lv_obj_t *obj4;
     lv_obj_t *obj5;
-    lv_obj_t *obj6;
     lv_obj_t *pid_kp_value;
+    lv_obj_t *obj6;
     lv_obj_t *obj7;
     lv_obj_t *obj8;
     lv_obj_t *obj9;
-    lv_obj_t *obj10;
     lv_obj_t *pid_ki_value;
+    lv_obj_t *obj10;
     lv_obj_t *obj11;
     lv_obj_t *obj12;
     lv_obj_t *obj13;
-    lv_obj_t *obj14;
     lv_obj_t *pid_kd_value;
+    lv_obj_t *obj14;
     lv_obj_t *obj15;
-    lv_obj_t *obj16;
     lv_obj_t *pid_step_button;
     lv_obj_t *pid_step_value;
     lv_obj_t *pid_advanced_button;
     lv_obj_t *pid_target_caption;
     lv_obj_t *pid_target_value;
-    lv_obj_t *obj17;
+    lv_obj_t *obj16;
     lv_obj_t *pid_timeout_value;
     lv_obj_t *pid_chart;
     lv_obj_t *pid_chart_y_caption;

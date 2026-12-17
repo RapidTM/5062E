@@ -48,5 +48,13 @@ void robot::opcontrol() {
       claw.set_value(!claw_state);
       claw_state = !claw_state;
     }
+
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+      autons::liftMoveTo(2);
+    }
+
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+      autons::liftMoveTo(5.75);
+    }
   }
 }

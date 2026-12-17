@@ -1,7 +1,7 @@
 #ifndef EEZ_LVGL_UI_EVENTS_H
 #define EEZ_LVGL_UI_EVENTS_H
 
-#include <ui/lvgl_compat.h>
+#include <ui/_lvgl_compat.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -23,6 +23,7 @@ extern void action_auton_routine_changed(lv_event_t * e);
 extern void action_auton_confirm(lv_event_t * e);
 extern void action_auton_color_changed(lv_event_t * e);
 extern void action_auton_side_changed(lv_event_t * e);
+extern void action_home_toggle_claw(lv_event_t * e);
 
 #ifdef __cplusplus
 }

@@ -1,11 +1,13 @@
 #ifndef EEZ_LVGL_UI_IMAGES_H
 #define EEZ_LVGL_UI_IMAGES_H
 
-#include <ui/lvgl_compat.h>
+#include <ui/_lvgl_compat.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+extern const lv_img_dsc_t img_logo;
 
 #ifndef EXT_IMG_DESC_T
 #define EXT_IMG_DESC_T

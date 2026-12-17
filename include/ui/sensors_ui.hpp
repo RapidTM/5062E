@@ -3,4 +3,4 @@
 namespace sensors_ui {
 void init();
 void tick();
-} // namespace auton_ui
+} // namespace sensors_ui
